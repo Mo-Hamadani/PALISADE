@@ -8,6 +8,7 @@ public class CameraScript : MonoBehaviour
     public float bobSpeedRun = 15;
     public float bobSmoothing = 10f;
 
+    private float defaultX = 0f;
     private float defaultY = 0f;
     private float targetY = 0f;
     private float targetX = 0f;
@@ -23,6 +24,7 @@ public class CameraScript : MonoBehaviour
     void Start()
     {
         defaultY = transform.localPosition.y;
+        defaultX = transform.localPosition.x;
         CamHeight = defaultY;
         playerRb = GetComponentInParent<Rigidbody>();
         playerCapsule = GetComponentInParent<CapsuleCollider>();
@@ -69,7 +71,6 @@ public class CameraScript : MonoBehaviour
             currentPos.y = Mathf.Lerp(currentPos.y, currentPos.y, bobSmoothing * Time.deltaTime);
         }
 
-        transform.localPosition = currentPos;
 
         if (ShakeTimer > 0f)
         {
@@ -81,11 +82,15 @@ public class CameraScript : MonoBehaviour
             {
                 targetX = -3f;
             }
-            currentPos.x = Mathf.Lerp(currentPos.x, targetX, 1.5f * Time.deltaTime);
+            currentPos.x = Mathf.Lerp(currentPos.x, defaultX + targetX, 1.5f * Time.deltaTime);
             ShakeTimer -= Time.deltaTime;
-            transform.localPosition = currentPos;
+        }
+        else
+        {
+            currentPos.x = Mathf.Lerp(currentPos.x, defaultX, 1.5f * Time.deltaTime);
         }
 
+        transform.localPosition = currentPos;
     }
 
     public void ScreenShake()
