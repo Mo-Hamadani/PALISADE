@@ -19,28 +19,28 @@ public class PlayerMovement : MonoBehaviour
     //components
     Rigidbody rb;
     Camera camera;
-    CapsuleCollider capsule;
+    public CapsuleCollider capsule;
     public Transform cameraTransform;
 
     //private variables
     float speed;
-    float xRotation; 
+    float xRotation;
     float yRotation;
-    Vector2 movementInput; 
+    Vector2 movementInput;
     float fov = 55;
     float runFov = 65f;
     float fovSpeed = 5f;
     float standHeight = 0f;
     Vector3 lastPos = Vector3.zero;
     bool jumpRequested = false;
-    
+
 
     void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
         rb = GetComponent<Rigidbody>();
-        camera =cameraTransform.GetComponent<Camera>();
+        camera = cameraTransform.GetComponent<Camera>();
         capsule = GetComponent<CapsuleCollider>();
         standHeight = capsule.height;
     }
@@ -55,7 +55,7 @@ public class PlayerMovement : MonoBehaviour
         xRotation = Mathf.Clamp(xRotation, -90f, 90f);
 
         cameraTransform.rotation = Quaternion.Euler(xRotation, yRotation, 0f);
-        
+
 
 
         //running
@@ -77,10 +77,10 @@ public class PlayerMovement : MonoBehaviour
                     crouching = true;
                     capsule.height = crouchHeight;
                     running = false;
-                } 
+                }
             }
         }
-        
+
         if (Keyboard.current.shiftKey.wasReleasedThisFrame)
         {
             running = false;
@@ -89,7 +89,7 @@ public class PlayerMovement : MonoBehaviour
         //crouching
         if (Keyboard.current.cKey.wasPressedThisFrame ||
             (crouching && Keyboard.current.spaceKey.wasPressedThisFrame && lastPos.y == transform.position.y))
-        { 
+        {
             //uncrouch
             if (crouching && canStandUp())
             {
@@ -97,7 +97,7 @@ public class PlayerMovement : MonoBehaviour
                 capsule.height = standHeight;
                 rb.position += Vector3.up * 0.1f;
 
-                
+
             }
             //crouch
             else
@@ -108,9 +108,9 @@ public class PlayerMovement : MonoBehaviour
         }
 
         //set speeds
-        if (crouching) {speed = crouchSpeed; }
-        else if (running) {speed = runSpeed; } 
-        else {speed = walkSpeed; }
+        if (crouching) { speed = crouchSpeed; }
+        else if (running) { speed = runSpeed; }
+        else { speed = walkSpeed; }
 
         //movement input
         float targetFov;
@@ -136,18 +136,18 @@ public class PlayerMovement : MonoBehaviour
         }
 
         //Jump input
-        
+
         if (Keyboard.current.spaceKey.wasPressedThisFrame)
         {
             jumpRequested = true;
         }
-        
+
         lastPos = transform.position;
 
         camera.fieldOfView = Mathf.Lerp(camera.fieldOfView, targetFov, fovSpeed * Time.deltaTime);
     }
 
-    
+
     private void FixedUpdate()
     //fixed update used for physics
     {
@@ -165,12 +165,12 @@ public class PlayerMovement : MonoBehaviour
 
         float rate;
         if (movementInput != Vector2.zero)
-        { rate = acceleration;}
-        else 
-        { rate = deceleration;}
+        { rate = acceleration; }
+        else
+        { rate = deceleration; }
 
         horizontalVelocity = Vector3.MoveTowards(horizontalVelocity, targetVelocity, rate * Time.fixedDeltaTime);
-        
+
         //vertical velocity
         float verticalVelocity = currentVelocity.y;
         if (jumpRequested)
@@ -194,7 +194,7 @@ public class PlayerMovement : MonoBehaviour
     {
         return !Physics.Raycast(capsule.bounds.center, Vector3.up, (standHeight / 2f) + 0.5f, ~0, QueryTriggerInteraction.Ignore);
     }
-    
+
     //isgrounded
     public bool isGrounded()
     {

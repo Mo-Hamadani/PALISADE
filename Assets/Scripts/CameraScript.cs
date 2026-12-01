@@ -40,23 +40,23 @@ public class CameraScript : MonoBehaviour
         else
         { CamTargetHeight = defaultY; }
 
-        CamHeight = Mathf.Lerp(CamHeight, CamTargetHeight, 25 * Time.deltaTime);
+        CamHeight = Mathf.Lerp(CamHeight, CamTargetHeight, 25f * Time.deltaTime);
 
         //Headbob
         Vector3 currentPos = transform.localPosition;
-        
+
         Vector3 velocity = playerRb.linearVelocity;
         velocity.y = 0;
         float bobHeight = 0f;
 
-        if (playerMovementScript.crouching) {bobHeight = velocity.magnitude * bobAmount * .7f ; }
+        if (playerMovementScript.crouching) { bobHeight = velocity.magnitude * bobAmount * .7f; }
         else { bobHeight = velocity.magnitude * bobAmount; }
 
 
         if (playerMovementScript.running)
-            { bobHeight = bobHeight * Mathf.Sin(Time.time * bobSpeedRun);}
+        { bobHeight = bobHeight * Mathf.Sin(Time.time * bobSpeedRun); }
         else
-            { bobHeight = bobHeight * Mathf.Sin(Time.time * bobSpeedWalk);}
+        { bobHeight = bobHeight * Mathf.Sin(Time.time * bobSpeedWalk); }
 
 
         targetY = CamHeight + bobHeight;
@@ -67,21 +67,21 @@ public class CameraScript : MonoBehaviour
         else
         {
             currentPos.y = Mathf.Lerp(currentPos.y, currentPos.y, bobSmoothing * Time.deltaTime);
-
-            transform.localPosition = currentPos;
         }
+
+        transform.localPosition = currentPos;
 
         if (ShakeTimer > 0f)
         {
-            if (targetX < 0)
+            if (targetX < 0f)
             {
-                targetX = 3;
+                targetX = 3f;
             }
             else
             {
-                targetX = -3;
+                targetX = -3f;
             }
-            currentPos.x = Mathf.Lerp(currentPos.x, targetX, 3 * Time.deltaTime);
+            currentPos.x = Mathf.Lerp(currentPos.x, targetX, 1.5f * Time.deltaTime);
             ShakeTimer -= Time.deltaTime;
             transform.localPosition = currentPos;
         }
