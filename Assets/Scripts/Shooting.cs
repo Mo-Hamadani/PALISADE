@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -6,19 +7,23 @@ public class Shooting : MonoBehaviour
 {
     public float strength = 1;
     public GameObject FlareProjectile;
+    public GameObject rightHand;
+    Animator rightHandAnim;
     Camera cam;
-    
+
 
 
     void Start()
     {
         cam = GetComponentInChildren<Camera>();
+        rightHandAnim = rightHand.GetComponent<Animator>();
+
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (Mouse.current.leftButton.wasPressedThisFrame)
+        if (Mouse.current.leftButton.wasPressedThisFrame) // shooting
         {
             Vector3 spawnLocation = (0.04f * Vector3.down) + (0.5f * cam.transform.forward) + cam.transform.position;
             
@@ -26,6 +31,14 @@ public class Shooting : MonoBehaviour
             Rigidbody flareRb = flare.GetComponent <Rigidbody>();
             flareRb.linearVelocity = (cam.transform.forward+(Vector3.up * 0.1f)) * strength;
 
+            StartCoroutine(UpdateRightHand());
         }
+    }
+    IEnumerator UpdateRightHand()
+    {
+        rightHandAnim.SetBool("Shooting?", true);
+        yield return new WaitForSeconds(.2f);
+        rightHandAnim.SetBool("Shooting?", false);
+
     }
 }

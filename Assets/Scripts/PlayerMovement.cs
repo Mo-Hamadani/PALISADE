@@ -43,6 +43,7 @@ public class PlayerMovement : MonoBehaviour
         camera = cameraTransform.GetComponent<Camera>();
         capsule = GetComponent<CapsuleCollider>();
         standHeight = capsule.height;
+        
     }
 
     void Update()
