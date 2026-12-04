@@ -1,16 +1,14 @@
 using UnityEngine;
 
-public class Ambient_Zones : MonoBehaviour
+[System.Serializable]
+public class AmbientLayer
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    public AudioClip clip;
+    [Range(0f, 1f)] public float volume = 0.5f;
+}
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+public class AmbientZone : MonoBehaviour
+{
+    public AmbientLayer[] layers;
+    public float fadeTime = 2f;
 }
