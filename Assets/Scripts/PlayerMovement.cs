@@ -15,6 +15,8 @@ public class PlayerMovement : MonoBehaviour
     public float crouchHeight = 0.6f;
     public float jumpHeight = 1f;
     public float extraGravity = 2f;
+    public float maxStamina = 10f;
+    public float stamina = 0f;
 
     //components
     Rigidbody rb;
@@ -33,6 +35,7 @@ public class PlayerMovement : MonoBehaviour
     float standHeight = 0f;
     Vector3 lastPos = Vector3.zero;
     bool jumpRequested = false;
+    bool regenStamina = false;
 
 
     void Start()
@@ -57,10 +60,31 @@ public class PlayerMovement : MonoBehaviour
 
         cameraTransform.rotation = Quaternion.Euler(xRotation, yRotation, 0f);
 
+        //stamina logic
+        if (running)
+        {
+            stamina += Time.deltaTime;
+            
+            if (stamina > maxStamina)
+            {
+                running = false;
+                regenStamina = true;
+            }
+        }
+        else
+        {
+            stamina-=Time.deltaTime;
+            stamina = Mathf.Max(stamina,0f);
+            
+            if (regenStamina && stamina == 0f)
+            {
+                regenStamina = false;
+            }
+        }
 
 
         //running
-        if (Keyboard.current.shiftKey.isPressed)
+        if (Keyboard.current.shiftKey.isPressed && !regenStamina)
         {
             running = true;
 

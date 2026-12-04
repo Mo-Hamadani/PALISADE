@@ -1,3 +1,4 @@
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Experimental.GlobalIllumination;
 
@@ -53,6 +54,7 @@ public class FlareProjectile : MonoBehaviour
 
                 transform.SetParent(collision.collider.transform, true);
                 Debug.Log("PANEL HIT");
+                Destroy(collision.collider.gameObject);
             }
 
             else
