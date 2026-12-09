@@ -49,12 +49,14 @@ public class PlayerDamaged : MonoBehaviour
             }
         }
 
-        if(collision.gameObject.layer == 30) //if collider is on healing layer
+    }
+    public void heal() //public subroutine that heals player (using sunny's healing code)
+    {
+        if (IsDamaged)
         {
             if (IsDamaged == true)
             {
                 IsDamaged = false; //heals player
-                Destroy(collision.gameObject); //destroys health item
                 Destroy(ScreenClone); //removes screen effect
                 AudioPlayer.Stop();
             }

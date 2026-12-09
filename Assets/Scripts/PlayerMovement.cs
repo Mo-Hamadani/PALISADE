@@ -17,6 +17,7 @@ public class PlayerMovement : MonoBehaviour
     public float extraGravity = 2f;
     public float maxStamina = 10f;
     public float stamina = 0f;
+    public bool inventory = false;
 
     //components
     Rigidbody rb;

@@ -8,9 +8,10 @@ public class Shooting : MonoBehaviour
     public float strength = 1;
     public GameObject FlareProjectile;
     public GameObject rightHand;
+    public Inventory Inventory;
     Animator rightHandAnim;
     Camera cam;
-
+    bool inventoryOpen = false;
 
 
     void Start()
@@ -23,7 +24,9 @@ public class Shooting : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Mouse.current.leftButton.wasPressedThisFrame) // shooting
+        inventoryOpen = Inventory.open;
+
+        if (Mouse.current.leftButton.wasPressedThisFrame && !inventoryOpen) // shooting
         {
             Vector3 spawnLocation = (0.04f * Vector3.down) + (0.5f * cam.transform.forward) + cam.transform.position;
             
