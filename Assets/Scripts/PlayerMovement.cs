@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -18,12 +19,14 @@ public class PlayerMovement : MonoBehaviour
     public float maxStamina = 10f;
     public float stamina = 0f;
     public bool inventory = false;
+    public GameObject leftHand;
 
     //components
     Rigidbody rb;
     Camera camera;
     public CapsuleCollider capsule;
     public Transform cameraTransform;
+    Animator leftHandAnim;
 
     //private variables
     float speed;
@@ -39,7 +42,8 @@ public class PlayerMovement : MonoBehaviour
     bool regenStamina = false;
 
 
-    void Start()
+
+    void Awake()
     {
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
@@ -47,7 +51,9 @@ public class PlayerMovement : MonoBehaviour
         camera = cameraTransform.GetComponent<Camera>();
         capsule = GetComponent<CapsuleCollider>();
         standHeight = capsule.height;
-        
+        leftHandAnim = leftHand.GetComponent<Animator>();
+
+
     }
 
     void Update()
@@ -227,5 +233,12 @@ public class PlayerMovement : MonoBehaviour
         return (Physics.Raycast(capsule.bounds.center, Vector3.down, capsule.bounds.extents.y + 0.1f,
                 ~0, QueryTriggerInteraction.Ignore));
     }
+    
+    public IEnumerator UpdateLeftHand()
+    {
+        leftHandAnim.SetBool("Grabbing?", true);
+        yield return new WaitForSeconds(.2f);
+        leftHandAnim.SetBool("Grabbing?", false);
 
+    }
 }

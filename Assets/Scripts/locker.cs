@@ -27,6 +27,7 @@ public class locker : MonoBehaviour
         if (other == playerCollider)
         {
             LockerDoorScript.playerInside = false;
+
         }
     }
 

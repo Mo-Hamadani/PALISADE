@@ -4,8 +4,7 @@ using UnityEngine.UIElements;
 
 public class LockerDoor : MonoBehaviour
 {
-
-
+    PlayerMovement PlayerMovementScript;
 
     public bool playerInside = false;
 
@@ -13,8 +12,10 @@ public class LockerDoor : MonoBehaviour
     private float speed = 5f;
     private bool open = false;
     private float defaultRotate = 0f;
+
     void Start()
     {
+        PlayerMovementScript = FindAnyObjectByType<PlayerMovement>();
         defaultRotate = transform.localRotation.y;
     }
 
@@ -37,6 +38,8 @@ public class LockerDoor : MonoBehaviour
         if (Keyboard.current.fKey.wasPressedThisFrame && playerInside)
         {
             open = !open;
+            StartCoroutine(PlayerMovementScript.UpdateLeftHand());
+
         }
 
         transform.localRotation = Quaternion.Euler(0f,0f, rotate);

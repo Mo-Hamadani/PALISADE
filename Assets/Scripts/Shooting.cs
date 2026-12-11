@@ -44,4 +44,5 @@ public class Shooting : MonoBehaviour
         rightHandAnim.SetBool("Shooting?", false);
 
     }
+
 }
