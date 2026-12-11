@@ -36,4 +36,5 @@ public class DialogueManager : MonoBehaviour
         panel.SetActive(false);
         routine = null;
     }
+
 }
