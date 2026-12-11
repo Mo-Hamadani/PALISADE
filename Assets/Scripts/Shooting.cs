@@ -13,6 +13,8 @@ public class Shooting : MonoBehaviour
     Camera cam;
     bool inventoryOpen = false;
 
+    public int ammo = 6;
+
 
     void Start()
     {
