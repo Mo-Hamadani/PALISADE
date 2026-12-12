@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 297374948925277777}
   - component: {fileID: -3041052502569064285}
   - component: {fileID: 2970789525549262070}
-  m_Layer: 0
+  m_Layer: 29
   m_Name: Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -72,6 +72,8 @@ MonoBehaviour:
   extraGravity: 2
   maxStamina: 5
   stamina: 0
+  inventory: 0
+  leftHand: {fileID: 0}
   capsule: {fileID: 0}
   cameraTransform: {fileID: 1611903980090907628}
 --- !u!136 &8654991074603513474
@@ -139,6 +141,14 @@ MonoBehaviour:
   strength: 18
   FlareProjectile: {fileID: 5691703510398657503, guid: 72b6971e53d8c3c42b38d2d58be7cb42, type: 3}
   rightHand: {fileID: 0}
+  Inventory: {fileID: 0}
+  Bullet1: {fileID: 0}
+  Bullet2: {fileID: 0}
+  Bullet3: {fileID: 0}
+  Bullet4: {fileID: 0}
+  Bullet5: {fileID: 0}
+  Bullet6: {fileID: 0}
+  ammo: 6
 --- !u!114 &-3041052502569064285
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -264,7 +274,7 @@ GameObject:
   - component: {fileID: 3969341472229709372}
   - component: {fileID: 3653986995993089707}
   - component: {fileID: 5497600682215779515}
-  m_Layer: 0
+  m_Layer: 29
   m_Name: Main Camera
   m_TagString: MainCamera
   m_Icon: {fileID: 0}
