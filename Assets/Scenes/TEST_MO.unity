@@ -2657,6 +2657,10 @@ PrefabInstance:
       value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 297374948925277777, guid: 1cea35d8e9cd1cc4095a88d67f56a235, type: 3}
+      propertyPath: ammo
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 297374948925277777, guid: 1cea35d8e9cd1cc4095a88d67f56a235, type: 3}
       propertyPath: Bullet1
       value: 
       objectReference: {fileID: 1522333384}
