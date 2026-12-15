@@ -124,7 +124,7 @@ NavMeshAgent:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3984538420770624502}
   m_Enabled: 1
-  m_AgentTypeID: 0
+  m_AgentTypeID: -1372625422
   m_Radius: 0.5000001
   m_Speed: 3
   m_Acceleration: 9
@@ -151,7 +151,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoamerAI
   agent: {fileID: 6024615475311179750}
-  player: {fileID: 0}
   whatIsObstacle:
     serializedVersion: 2
     m_Bits: 0

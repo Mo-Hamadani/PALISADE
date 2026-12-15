@@ -742,14 +742,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 2165609264242672696, guid: e615584b6b784c642b72d5fdf3cf416f, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 5646671569471270009}
-    - target: {fileID: 2980662740279218271, guid: e615584b6b784c642b72d5fdf3cf416f, type: 3}
-      propertyPath: m_AgentTypeID
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 6283853735571324691, guid: e615584b6b784c642b72d5fdf3cf416f, type: 3}
       propertyPath: m_Name
       value: ROAMER_SMALL
@@ -2048,17 +2040,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2014151230433501658, guid: ac0920126d61eea49a8e8c4b6f2eecb2, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 5646671569471270009}
     - target: {fileID: 3984538420770624502, guid: ac0920126d61eea49a8e8c4b6f2eecb2, type: 3}
       propertyPath: m_Name
       value: ROAMER_BIG
-      objectReference: {fileID: 0}
-    - target: {fileID: 6024615475311179750, guid: ac0920126d61eea49a8e8c4b6f2eecb2, type: 3}
-      propertyPath: m_AgentTypeID
-      value: -1372625422
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
