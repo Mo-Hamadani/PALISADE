@@ -7,7 +7,7 @@ public class RatAI : MonoBehaviour
     NavMeshAgent agent;
     public LayerMask Playermask, Flare;
 
-    public Transform player;
+    private Transform player;
 
     //Patrolling
     public Vector3 walkPoint;

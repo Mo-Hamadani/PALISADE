@@ -5,16 +5,17 @@ public class Bullet : MonoBehaviour
 {
     public GameObject BULLET;
     public Transform TurretHead;
-    public Transform PlayerTransform;
     public LayerMask whatIsFlare;
     public float shootforce;
     public float firerate;
     private bool Shooting = true;
     private FieldOfView fov;
+    private Transform PlayerTransform;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
         fov = GetComponent<FieldOfView>();
+        PlayerTransform = FindAnyObjectByType<PlayerMovement>().transform; // removed public variable here so prefab works abit better -mo
     }
 
     // Update is called once per frame

@@ -4,9 +4,9 @@ using System.Collections;
 public class RoamerAI : MonoBehaviour
 {
     public NavMeshAgent agent;
-    public Transform player;
     public LayerMask whatIsObstacle, whatIsPlayer, whatIsFlare;
     [SerializeField] LayerMask Default;
+    private Transform player;
 
     //Patrolling
     public Vector3 walkpoint;
@@ -34,7 +34,7 @@ public class RoamerAI : MonoBehaviour
         player = GameObject.FindGameObjectsWithTag("Player")[0].transform;
         agent = GetComponent<NavMeshAgent>();
         Ratscript = FindAnyObjectByType<RatAI>();
-    
+        
     }
 
     private void Update()
