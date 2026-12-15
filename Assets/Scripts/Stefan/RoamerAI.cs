@@ -5,7 +5,7 @@ public class RoamerAI : MonoBehaviour
 {
     public NavMeshAgent agent;
     public Transform player;
-    public LayerMask whatIsObstacle, whatIsPlayer;
+    public LayerMask whatIsObstacle, whatIsPlayer, whatIsFlare;
     [SerializeField] LayerMask Default;
 
     //Patrolling
@@ -27,20 +27,29 @@ public class RoamerAI : MonoBehaviour
     bool deaggro = false;
     int deaggrocount = 0;
 
+    RatAI Ratscript;
+
+    private void Awake()
+    {
+        player = GameObject.FindGameObjectsWithTag("Player")[0].transform;
+        agent = GetComponent<NavMeshAgent>();
+        Ratscript = FindAnyObjectByType<RatAI>();
+    
+    }
+
     private void Update()
     {
         playerInSightRange = false;
+        //Unsticks stuipid AI
         Vector3 pos = transform.position;
-    
         if (Lastpos != pos)
         {
             count = 0;
         }
-
         if (pos == Lastpos)
         {
             count += 1;
-            if (count >= 50)
+            if (count >= 20)
             {
                 //change walkpoint
                 SearchWalkPoint();
@@ -48,37 +57,70 @@ public class RoamerAI : MonoBehaviour
             }
         }
 
+
+        //Flare detection
+        Collider[] flares = Physics.OverlapSphere(transform.position, 20f, whatIsFlare);
+        if (flares.Length > 0)
+        {
+            Approach(GetClosest(flares).transform.position, flares.Length);
+            return;
+        }
+        /////////          /////////
+
+        //No deggro if player isn't on obstacle
         if (!Physics.Raycast(player.position, Vector2.down, 2f, whatIsObstacle))
         {
             deaggro = false;
         }
+        //If not deaggroed check for player
         if (!deaggro)
         {
             playerInSightRange = Physics.CheckSphere(transform.position, sightRange, whatIsPlayer);
+            //Add to deaggro count if player is unreachable
             if (Physics.Raycast(player.position, Vector3.down, 1f, whatIsObstacle))
             {
                 deaggrocount ++;
-                Debug.Log(deaggrocount);
-                if (deaggrocount >= 400)
+                if (deaggrocount >= 300 * Time.deltaTime)
                 {
-                    Debug.Log("Deaggroed");
                     deaggro = true;
                     deaggrocount = 0;
                 }
             }
         }
-        //playerInAttackRange = Physics.CheckSphere(transform.position, attackRange, whatIsPlayer);
+        //Patrols if deaggro is true
         if (!playerInSightRange) Patrolling();
         else ChasePlayer();
-
         Lastpos = pos;
     }
 
-    
-    private void Awake()
+
+    Collider GetClosest(Collider[] cols)
     {
-        player = GameObject.FindGameObjectsWithTag("Player")[0].transform;
-        agent = GetComponent<NavMeshAgent>();
+        //Finds closest rat from array of colliders
+        Collider closest = cols[0];
+        float best = float.MaxValue;
+        foreach (Collider c in cols)
+        {
+            float d = (c.transform.position - transform.position).sqrMagnitude;
+            if (d < best) { best = d; closest = c; }
+        }
+        return closest;
+    }
+
+
+    void Approach(Vector3 flarePos, int flarelength)
+    {
+        float randomX = Random.Range(-2f, 2f);
+        float randomZ = Random.Range(-2f, 2f);
+        Vector3 offset = new Vector3(randomX, 0f, randomZ);
+        Vector3 targetPosition = flarePos + offset;
+        // Snap to the NavMesh so the destination is valid
+        if (NavMesh.SamplePosition(targetPosition, out NavMeshHit hit, 5f, NavMesh.AllAreas))
+        {
+            walkpoint = hit.position;
+            //walkPointSet = true;
+            agent.SetDestination(walkpoint);
+        }
     }
 
 
@@ -88,6 +130,7 @@ public class RoamerAI : MonoBehaviour
 
         if (walkPointSet)
             agent.SetDestination(walkpoint);
+            walkPointSet = true;
 
         Vector3 distanceToWalkpoint = transform.position - walkpoint;
 

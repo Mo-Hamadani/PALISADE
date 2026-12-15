@@ -33,6 +33,7 @@ public class PlayerDamaged : MonoBehaviour
     {
         if (collision.gameObject.layer == 31) //if collider is on enemy layer
         {
+            Debug.Log("Hit");
             if (IsDamaged == true) //if player is already damaged
             {
                 //SceneManager.LoadScene(""); //load death screen
