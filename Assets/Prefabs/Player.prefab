@@ -139,6 +139,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shooting
   strength: 18
+  needToReload: 0
   FlareProjectile: {fileID: 5691703510398657503, guid: 72b6971e53d8c3c42b38d2d58be7cb42, type: 3}
   rightHand: {fileID: 0}
   Inventory: {fileID: 0}
@@ -148,7 +149,7 @@ MonoBehaviour:
   Bullet4: {fileID: 0}
   Bullet5: {fileID: 0}
   Bullet6: {fileID: 0}
-  ammo: 6
+  ammo: 5
 --- !u!114 &-3041052502569064285
 MonoBehaviour:
   m_ObjectHideFlags: 0

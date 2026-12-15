@@ -13,6 +13,7 @@ TagManager:
   - 
   - Water
   - UI
+  - Flare
   - 
   - 
   - 
@@ -34,8 +35,7 @@ TagManager:
   - 
   - 
   - 
-  - 
-  - 
+  - Map
   - Player
   - Healing
   - Enemy

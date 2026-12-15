@@ -10,14 +10,15 @@ public class FieldOfView : MonoBehaviour
 
     public GameObject playerRef;
 
-    public LayerMask targetMask;
+    public LayerMask targetMask, flareMask;
     public LayerMask obstructionMask;
 
     public bool canSeePlayer;
+    public bool canSeeFlare;
 
     private void Start()
     {
-        playerRef = GameObject.FindGameObjectWithTag("Player");
+        playerRef = FindAnyObjectByType<PlayerMovement>().gameObject;
         StartCoroutine(FOVRoutine());
     }
 
@@ -35,6 +36,34 @@ public class FieldOfView : MonoBehaviour
     private void FieldOfViewCheck()
     {
         Collider[] rangeChecks = Physics.OverlapSphere(transform.position, radius, targetMask);
+        Collider[] flareChecks = Physics.OverlapSphere(transform.position, radius, flareMask);
+        if (flareChecks.Length != 0)
+        {
+            Debug.Log("Seen");
+            Transform flaretarget = flareChecks[0].transform;
+            Vector3 directionToFlare = (flaretarget.position - transform.position).normalized;
+
+            if (Vector3.Angle(transform.forward, directionToFlare) < angle / 2)
+            {
+                float distanceToFlareTarget = Vector3.Distance(transform.position, flaretarget.position);
+                
+                if (!Physics.Raycast(transform.position, directionToFlare, distanceToFlareTarget, obstructionMask))
+                {
+                    canSeeFlare = true;
+                    return;
+                }
+                else
+                {
+                    canSeeFlare = false;
+                }
+            }
+            else
+                canSeeFlare = false;
+            
+        }
+        else if (canSeeFlare)
+            canSeeFlare = false;
+
 
         if (rangeChecks.Length != 0)
         {

@@ -11,6 +11,7 @@ public class FlareProjectile : MonoBehaviour
     PlayerMovement playerMovementScript;
     Light flareLight;
 
+
     CapsuleCollider playerCapsule;
     void Awake()
     {
@@ -37,15 +38,15 @@ public class FlareProjectile : MonoBehaviour
         if (!stuck)
         {
             stuck = true;
-            flareCollider.enabled = false;
-            Destroy(rb);
+            //flareCollider.enabled = false;
+            //Destroy(rb);
             rb.linearVelocity = Vector3.zero;
             rb.isKinematic = true;
 
             if (collision.collider.CompareTag("Enemy"))
             {
 
-                transform.SetParent(collision.collider.transform, true);
+                //transform.SetParent(collision.collider.transform, true);
                 Debug.Log("ENEMY HIT");
             }
             
@@ -59,7 +60,7 @@ public class FlareProjectile : MonoBehaviour
 
             else
             {
-                transform.SetParent(collision.transform, true);
+                //transform.SetParent(collision.transform, true);
             }
 
         }

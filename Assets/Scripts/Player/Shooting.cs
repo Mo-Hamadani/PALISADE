@@ -7,6 +7,7 @@ using UnityEngine.UI;
 public class Shooting : MonoBehaviour
 {
     public float strength = 1;
+    public bool needToReload = false;
     public GameObject FlareProjectile;
     public GameObject rightHand;
     public Inventory Inventory;
@@ -20,6 +21,7 @@ public class Shooting : MonoBehaviour
     Animator rightHandAnim;
     Camera cam;
     bool inventoryOpen = false;
+    bool reloading = false;
     Image[] bulletImages;
 
     public int ammo = 6;
@@ -41,25 +43,42 @@ public class Shooting : MonoBehaviour
         };
         UpdateAmmoUI();
     }
-    
+
 
     // Update is called once per frame
     void Update()
     {
         inventoryOpen = Inventory.open;
 
-        if (Mouse.current.leftButton.wasPressedThisFrame && !inventoryOpen && ammo >0f) // shooting
+        if (Mouse.current.leftButton.wasPressedThisFrame && !inventoryOpen && !reloading) // shooting
         {
-            ammo--;
-            UpdateAmmoUI();
+            if (!needToReload)
+            {
 
-            Vector3 spawnLocation = (0.04f * Vector3.down) + (0.5f * cam.transform.forward) + cam.transform.position;
-            
-            GameObject flare = Instantiate(FlareProjectile, spawnLocation, cam.transform.rotation);
-            Rigidbody flareRb = flare.GetComponent <Rigidbody>();
-            flareRb.linearVelocity = (cam.transform.forward+(Vector3.up * 0.1f)) * strength;
+                Vector3 spawnLocation = (0.04f * Vector3.down) + (0.5f * cam.transform.forward) + cam.transform.position;
 
-            StartCoroutine(UpdateRightHand());
+                GameObject flare = Instantiate(FlareProjectile, spawnLocation, cam.transform.rotation);
+                //Sets clone flares to flare layer
+                int flareLayer = LayerMask.NameToLayer("Flare");
+                if (flareLayer >= 0)
+                {
+                    flare.layer = flareLayer;
+                }
+                //
+                Rigidbody flareRb = flare.GetComponent<Rigidbody>();
+                flareRb.linearVelocity = (cam.transform.forward + (Vector3.up * 0.1f)) * strength;
+
+                needToReload = true;
+                StartCoroutine(UpdateRightHand());
+            }
+            else if (ammo > 0f)
+            {
+                StartCoroutine(UpdateRightHandReload());
+            }
+        }
+        else if (Keyboard.current.rKey.wasPressedThisFrame && !inventoryOpen && ammo > 0f && needToReload && !reloading)
+        {
+            StartCoroutine(UpdateRightHandReload());
         }
     }
     IEnumerator UpdateRightHand()
@@ -70,12 +89,25 @@ public class Shooting : MonoBehaviour
 
     }
 
-    public void UpdateAmmoUI() 
+    IEnumerator UpdateRightHandReload()
     {
-        for (int i = 0; i < 6f; i++) 
+        reloading = true;
+        rightHandAnim.SetBool("Reloading?", true);
+        yield return new WaitForSeconds(.35f);
+        ammo--;
+        UpdateAmmoUI();
+        rightHandAnim.SetBool("Reloading?", false);
+        needToReload = false;
+        yield return new WaitForSeconds(.2f);
+        reloading = false;
+    }
+
+    public void UpdateAmmoUI()
+    {
+        for (int i = 0; i < 6f; i++)
         {
             if (i < ammo)
-                { bulletImages[i].enabled = true; }
+            { bulletImages[i].enabled = true; }
             else
                 bulletImages[i].enabled = false;
         }
