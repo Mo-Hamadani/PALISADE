@@ -31,7 +31,7 @@ public class RoamerAI : MonoBehaviour
 
     private void Awake()
     {
-        player = GameObject.FindGameObjectsWithTag("Player")[0].transform;
+        player = FindAnyObjectByType<PlayerMovement>().transform;
         agent = GetComponent<NavMeshAgent>();
         Ratscript = FindAnyObjectByType<RatAI>();
         

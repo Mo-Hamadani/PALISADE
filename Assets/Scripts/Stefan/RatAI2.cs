@@ -33,7 +33,7 @@ public class RatAI : MonoBehaviour
         Collider[] everything = Physics.OverlapSphere(transform.position, 20f);
         foreach (Collider c in everything)
         {
-            Debug.Log($"{c.name} | layer: {LayerMask.LayerToName(c.gameObject.layer)} | trigger: {c.isTrigger}");
+            //Debug.Log($"{c.name} | layer: {LayerMask.LayerToName(c.gameObject.layer)} | trigger: {c.isTrigger}");
         }
         //Unsticks stuipid AI
         Vector3 pos = transform.position;

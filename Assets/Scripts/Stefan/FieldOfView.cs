@@ -18,7 +18,7 @@ public class FieldOfView : MonoBehaviour
 
     private void Start()
     {
-        playerRef = GameObject.FindGameObjectWithTag("Player");
+        playerRef = FindAnyObjectByType<PlayerMovement>().gameObject;
         StartCoroutine(FOVRoutine());
     }
 
