@@ -254,7 +254,7 @@ GameObject:
   - component: {fileID: 3855266160810292845}
   - component: {fileID: 1307624375603050793}
   - component: {fileID: 4001299160157683169}
-  m_Layer: 0
+  m_Layer: 31
   m_Name: TURRET
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -292,8 +292,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3991682fb72bddb42acef1d535f7f225, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FieldOfView
-  radius: 0
-  angle: 0
+  radius: 35
+  angle: 112
   playerRef: {fileID: 0}
   targetMask:
     serializedVersion: 2
