@@ -32,7 +32,29 @@ public class TurretAim : MonoBehaviour
     private void Update()
     {   
         bool canAim = fov.canSeePlayer && fov.playerRef != null;
+        bool seesFlare = fov.canSeeFlare;
 
+        if (seesFlare)
+        {
+            Debug.Log("SEES FLARE");
+            Collider[] flares = Physics.OverlapSphere(transform.position, fov.radius, fov.flareMask);
+            if (flares.Length > 0)
+            {
+                Vector3 flarePos = GetClosest(flares).transform.position;
+                Vector3 directionToFlare = flarePos - turretHead.position;
+                if (yAxisOnly) directionToFlare.y = 0f;
+
+                if (directionToFlare.sqrMagnitude > 0.001f)
+                {
+                    Debug.Log("LOOKS AT FLARE");
+                    Quaternion targetRotation = Quaternion.LookRotation(directionToFlare);
+                    turretHead.rotation = Quaternion.Slerp(turretHead.rotation, targetRotation, turnSpeed * Time.deltaTime);
+                    return;
+                }
+            }
+        }
+
+        //Finds player direction and moves to face them
         if (canAim)
         {
             Vector3 directionToPlayer = fov.playerRef.transform.position - turretHead.position;
@@ -67,7 +89,22 @@ public class TurretAim : MonoBehaviour
 
     }
 
+
+    Collider GetClosest(Collider[] cols)
+    {
+        //Finds closest rat from array of colliders
+        Collider closest = cols[0];
+        float best = float.MaxValue;
+        foreach (Collider c in cols)
+        {
+            float d = (c.transform.position - transform.position).sqrMagnitude;
+            if (d < best) { best = d; closest = c; }
+        }
+        return closest;
+    }
 }
+
+
 
 
 
