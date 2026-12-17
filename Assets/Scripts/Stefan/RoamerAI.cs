@@ -5,7 +5,6 @@ public class RoamerAI : MonoBehaviour
 {
     public NavMeshAgent agent;
     public LayerMask whatIsObstacle, whatIsPlayer, whatIsFlare;
-    [SerializeField] LayerMask Default;
     private Transform player;
 
     //Patrolling
@@ -139,20 +138,50 @@ public class RoamerAI : MonoBehaviour
             walkPointSet = false;
     }
 
+
     private void SearchWalkPoint()
     {
-        float innerRange = walkPointRange / 5;
-        //Calculate random point in range
-        float randomZ = Random.value < 0.5f
-            ? Random.Range(-walkPointRange, -innerRange)
-            : Random.Range(innerRange, walkPointRange);
-        float randomX = Random.value < 0.5f
-            ? Random.Range(-walkPointRange, -innerRange)
-            : Random.Range(innerRange, walkPointRange);
+        walkPointSet = false;
 
-        walkpoint = new Vector3(transform.position.x + randomX, transform.position.y, transform.position.z + randomZ);
-        walkPointSet = true;
+        if (!agent.isOnNavMesh)
+            return;
+
+        NavMeshPath path = new NavMeshPath();
+
+        for (int i = 0; i < 20; i++)
+        {
+            float angle = Random.Range(0f, Mathf.PI * 2f);
+            float distance = Random.Range(walkPointRange * 0.8f, walkPointRange);
+
+            Vector3 candidate = transform.position + new Vector3(Mathf.Cos(angle) * distance, 0f, Mathf.Sin(angle) * distance);
+
+            if (!NavMesh.SamplePosition(candidate, out NavMeshHit hit, 1f, agent.areaMask))
+                continue;
+
+            if (!agent.CalculatePath(hit.position, path) ||
+                path.status != NavMeshPathStatus.PathComplete)
+                continue;
+
+            walkpoint = hit.position;
+            walkPointSet = true;
+            return;
+        }
     }
+
+    // private void SearchWalkPoint()
+    // {
+    //     float innerRange = walkPointRange / 5;
+    //     //Calculate random point in range
+    //     float randomZ = Random.value < 0.5f
+    //         ? Random.Range(-walkPointRange, -innerRange)
+    //         : Random.Range(innerRange, walkPointRange);
+    //     float randomX = Random.value < 0.5f
+    //         ? Random.Range(-walkPointRange, -innerRange)
+    //         : Random.Range(innerRange, walkPointRange);
+
+    //     walkpoint = new Vector3(transform.position.x + randomX, transform.position.y, transform.position.z + randomZ);
+    //     walkPointSet = true;
+    // }
 
 
     private void ChasePlayer()

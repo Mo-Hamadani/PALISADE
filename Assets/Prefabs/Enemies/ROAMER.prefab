@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &3984538420770624502
+--- !u!1 &5409124634186762580
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,49 +8,49 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1808401251384959609}
-  - component: {fileID: 3488955649094341941}
-  - component: {fileID: 3009243092189719053}
-  - component: {fileID: 8849710238277991168}
-  - component: {fileID: 6024615475311179750}
-  - component: {fileID: 2014151230433501658}
-  m_Layer: 31
-  m_Name: Large Roamer
-  m_TagString: Enemy
+  - component: {fileID: 3365838548172826194}
+  - component: {fileID: 6371317520970373943}
+  - component: {fileID: 6124405890779751566}
+  - component: {fileID: 1146216414559252456}
+  - component: {fileID: 4020514381954184740}
+  - component: {fileID: 1221282640220379662}
+  m_Layer: 0
+  m_Name: ROAMER
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1808401251384959609
+--- !u!4 &3365838548172826194
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3984538420770624502}
+  m_GameObject: {fileID: 5409124634186762580}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -12.28, y: 2.46, z: -26.94834}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &3488955649094341941
+--- !u!33 &6371317520970373943
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3984538420770624502}
+  m_GameObject: {fileID: 5409124634186762580}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
---- !u!23 &3009243092189719053
+--- !u!23 &6124405890779751566
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3984538420770624502}
+  m_GameObject: {fileID: 5409124634186762580}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -69,7 +69,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: 4f1ef37ae953c484bbc5d5e4049147e5, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -93,13 +93,13 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!136 &8849710238277991168
+--- !u!136 &1146216414559252456
 CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3984538420770624502}
+  m_GameObject: {fileID: 5409124634186762580}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -116,18 +116,18 @@ CapsuleCollider:
   m_Height: 3.31
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: -0.00000008940697}
---- !u!195 &6024615475311179750
+--- !u!195 &4020514381954184740
 NavMeshAgent:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3984538420770624502}
+  m_GameObject: {fileID: 5409124634186762580}
   m_Enabled: 1
   m_AgentTypeID: -1372625422
   m_Radius: 0.5000001
   m_Speed: 3
-  m_Acceleration: 9
+  m_Acceleration: 10
   avoidancePriority: 50
   m_AngularSpeed: 120
   m_StoppingDistance: 0
@@ -138,35 +138,32 @@ NavMeshAgent:
   m_BaseOffset: 1
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
---- !u!114 &2014151230433501658
+--- !u!114 &1221282640220379662
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3984538420770624502}
+  m_GameObject: {fileID: 5409124634186762580}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 60284e56c8986bc4bb59382a7fbbe979, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoamerAI
-  agent: {fileID: 6024615475311179750}
+  agent: {fileID: 4020514381954184740}
   whatIsObstacle:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 268435456
   whatIsPlayer:
     serializedVersion: 2
     m_Bits: 536870912
   whatIsFlare:
     serializedVersion: 2
     m_Bits: 64
-  Default:
-    serializedVersion: 2
-    m_Bits: 1
-  walkpoint: {x: 0, y: 0, z: 0}
-  walkPointRange: 15
+  walkpoint: {x: -151, y: 13.74, z: 51}
+  walkPointRange: 10
   timeBetweenAttacks: 0
-  sightRange: 0
+  sightRange: 5
   attackRange: 0
   playerInSightRange: 0
   playerInAttackRange: 0

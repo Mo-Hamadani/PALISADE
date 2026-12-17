@@ -7,7 +7,7 @@ public class RatAI : MonoBehaviour
     NavMeshAgent agent;
     public LayerMask Playermask, Flare;
 
-    private Transform player;
+    [SerializeField] Transform player;
 
     //Patrolling
     public Vector3 walkPoint;
@@ -30,6 +30,7 @@ public class RatAI : MonoBehaviour
     void Update()
     {
         //Checks masks of all scene objects
+        PlayerSeen = Physics.CheckSphere(transform.position, PlayerSightRange, Playermask);
         Collider[] everything = Physics.OverlapSphere(transform.position, 20f);
         foreach (Collider c in everything)
         {
@@ -42,7 +43,7 @@ public class RatAI : MonoBehaviour
             count = 0;
         }
 
-        if (pos == Lastpos)
+        if ((pos == Lastpos) && !PlayerSeen)
         {
             count += 1;
             if (count >= 100 * Time.deltaTime)
@@ -64,7 +65,6 @@ public class RatAI : MonoBehaviour
         }
 
         //Sets movements otherwise
-        PlayerSeen = Physics.CheckSphere(transform.position, PlayerSightRange, Playermask);
         if (PlayerSeen) Chasing();
         else Patrolling();
 
@@ -94,7 +94,10 @@ public class RatAI : MonoBehaviour
         if (away.sqrMagnitude < 0.01f) away = transform.forward; // flare exactly on top of rat
         away.Normalize();
 
-        Vector3 target = transform.position + away * 10f;
+        float randomTurn = Random.Range(-60f, 60f);
+        Vector3 fleeDirection = Quaternion.Euler(0f, randomTurn, 0f) * away;
+        float RanNum = Random.Range(1, 3);
+        Vector3 target = transform.position + fleeDirection * RanNum ;
 
         // Snap to the NavMesh so the destination is valid
         if (NavMesh.SamplePosition(target, out NavMeshHit hit, 4f, NavMesh.AllAreas))
