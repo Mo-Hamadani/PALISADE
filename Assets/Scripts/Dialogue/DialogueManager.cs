@@ -9,6 +9,7 @@ public class DialogueManager : MonoBehaviour
 
     [SerializeField] private GameObject panel;
     [SerializeField] private TMP_Text text;
+    [SerializeField] private float charactersPerSecond = 40f;
 
     private Coroutine routine;
 
@@ -30,11 +31,27 @@ public class DialogueManager : MonoBehaviour
         panel.SetActive(true);
         foreach (string line in lines)
         {
-            text.text = line;
+            yield return TypeLine(line);
             yield return new WaitForSeconds(secondsPerLine);
         }
         panel.SetActive(false);
         routine = null;
+    }
+
+    private IEnumerator TypeLine(string line)
+    {
+        text.text = line;
+        text.maxVisibleCharacters = 0;
+        text.ForceMeshUpdate();
+
+        int total = text.textInfo.characterCount;
+        float delay = 1f / charactersPerSecond;
+
+        for (int i = 1; i <= total; i++)
+        {
+            text.maxVisibleCharacters = i;
+            yield return new WaitForSeconds(delay);
+        }
     }
 
 }
