@@ -10,11 +10,11 @@ public class FieldOfView : MonoBehaviour
 
     public GameObject playerRef;
 
-    public LayerMask targetMask, flareMask;
-    public LayerMask obstructionMask;
+    public LayerMask targetMask, flareMask, obstructionMask;
 
     public bool canSeePlayer;
     public bool canSeeFlare;
+    public Transform flaretarget;
 
     private void Start()
     {
@@ -39,8 +39,8 @@ public class FieldOfView : MonoBehaviour
         Collider[] flareChecks = Physics.OverlapSphere(transform.position, radius, flareMask);
         if (flareChecks.Length != 0)
         {
-            Debug.Log("Seen");
-            Transform flaretarget = flareChecks[0].transform;
+            Debug.Log("Sees flare");
+            flaretarget = flareChecks[0].transform;
             Vector3 directionToFlare = (flaretarget.position - transform.position).normalized;
 
             if (Vector3.Angle(transform.forward, directionToFlare) < angle / 2)
@@ -79,7 +79,8 @@ public class FieldOfView : MonoBehaviour
                     canSeePlayer = true;
                 }
                 else
-                {
+                {   
+                    Debug.Log("Obstructed");
                     canSeePlayer = false;
                 }
             }

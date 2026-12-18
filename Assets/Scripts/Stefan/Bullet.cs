@@ -5,6 +5,7 @@ public class Bullet : MonoBehaviour
 {
     public GameObject BULLET;
     public Transform TurretHead;
+    public Transform Barrel;
     public LayerMask whatIsFlare;
     public float shootforce;
     public float firerate;
@@ -22,7 +23,7 @@ public class Bullet : MonoBehaviour
     void Update()
     {
         Debug.DrawRay(TurretHead.position, (PlayerTransform.position - TurretHead.position).normalized * 10f, Color.red);
-        if (fov.canSeePlayer && fov.playerRef != null)
+        if ((fov.canSeePlayer && fov.playerRef != null) || fov.canSeeFlare)
         {
             Shoot();
         }
@@ -35,10 +36,11 @@ public class Bullet : MonoBehaviour
         Shooting = false;
         Vector3 forceDirection = PlayerOrFlare();
         Vector3 force = forceDirection * shootforce;
-        GameObject Projectile = Instantiate(BULLET, TurretHead.position + forceDirection * 0.5f, Quaternion.LookRotation(forceDirection));
+        GameObject Projectile = Instantiate(BULLET, transform.position + forceDirection, Quaternion.LookRotation(forceDirection));
+        Debug.Log("Fired");
         Rigidbody rb = Projectile.GetComponent<Rigidbody>();
         rb.AddForce(force, ForceMode.Impulse);
-        Destroy(Projectile, 3f);
+        Destroy(Projectile, 1f);
         Invoke(nameof(ResetShoot), firerate);
     }
 
