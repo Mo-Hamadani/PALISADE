@@ -49,7 +49,9 @@ public class TurretAim : MonoBehaviour
                     Debug.Log("LOOKS AT FLARE");
                     Quaternion targetRotation = Quaternion.LookRotation(directionToFlare);
                     turretHead.rotation = Quaternion.Slerp(turretHead.rotation, targetRotation, turnSpeed * Time.deltaTime);
+                    wasAiming = true;
                     return;
+
                 }
             }
         }

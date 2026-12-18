@@ -36,7 +36,8 @@ public class Bullet : MonoBehaviour
         Shooting = false;
         Vector3 forceDirection = PlayerOrFlare();
         Vector3 force = forceDirection * shootforce;
-        GameObject Projectile = Instantiate(BULLET, transform.position + forceDirection, Quaternion.LookRotation(forceDirection));
+        Vector3 spawnPosition = transform.position + forceDirection + (Vector3.down* 1f );
+        GameObject Projectile = Instantiate(BULLET, spawnPosition, Quaternion.LookRotation(forceDirection));
         Debug.Log("Fired");
         Rigidbody rb = Projectile.GetComponent<Rigidbody>();
         rb.AddForce(force, ForceMode.Impulse);
@@ -57,7 +58,7 @@ public class Bullet : MonoBehaviour
 
         if (fov.canSeeFlare)
         {
-            Collider[] flares = Physics.OverlapSphere(transform.position, 20f, whatIsFlare);
+            Collider[] flares = Physics.OverlapSphere(transform.position, fov.radius, whatIsFlare);
 
             if (flares.Length > 0)
             {
