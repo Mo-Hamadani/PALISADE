@@ -977,7 +977,7 @@ RectTransform:
   m_GameObject: {fileID: 927061863}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.49177274, y: 0.47217068, z: 0.49177274}
+  m_LocalScale: {x: 0.68651474, y: 0.71221185, z: 0.68651474}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1363253733}
@@ -1008,7 +1008,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 794676244497331395, guid: bc1456a5ef1ec9e4c8ade58eba81f55c, type: 3}
+  m_Sprite: {fileID: 3895456370299162468, guid: 61fb1e6d98b0a8f4a8c6283f433e25a7, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2103,7 +2103,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 4.5104523, z: -294.8124, w: -113.73931}
+  m_margin: {x: -6.896431, y: -71.19437, z: -294.8124, w: -25.001598}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
