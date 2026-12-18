@@ -105,6 +105,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LockerDoor
   playerInside: 0
+  open: 0
 --- !u!65 &1678490981640154245
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -287,6 +288,7 @@ GameObject:
   - component: {fileID: 778827905676733167}
   - component: {fileID: 4542834406675358078}
   - component: {fileID: 4465099088470653790}
+  - component: {fileID: 9062509908432648010}
   m_Layer: 0
   m_Name: PanelGrowth
   m_TagString: Panel
@@ -387,3 +389,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.001, y: 0.006993731, z: 0.006993731}
   m_Center: {x: 0.000000007450581, y: 0, z: 0}
+--- !u!114 &9062509908432648010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8045585371033205286}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f58e6b6384cff14c9de828974da5209, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  turrets:
+  - {fileID: 0}
+  doors:
+  - {fileID: 0}

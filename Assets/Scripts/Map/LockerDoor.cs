@@ -10,7 +10,7 @@ public class LockerDoor : MonoBehaviour
 
     private float rotate = 0f;
     private float speed = 5f;
-    private bool open = false;
+    public bool open = false;
     private float defaultRotate = 0f;
 
     void Start()

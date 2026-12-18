@@ -1,6 +1,7 @@
-using UnityEditor.SceneManagement;
+using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Experimental.GlobalIllumination;
+using UnityEngine.ProBuilder.Shapes;
+
 
 public class FlareProjectile : MonoBehaviour
 {
@@ -10,7 +11,8 @@ public class FlareProjectile : MonoBehaviour
     Rigidbody rb;
     PlayerMovement playerMovementScript;
     Light flareLight;
-
+    List<GameObject> turrets;
+    List<Door> doors;
 
     CapsuleCollider playerCapsule;
     void Awake()
@@ -21,10 +23,11 @@ public class FlareProjectile : MonoBehaviour
         playerMovementScript = FindAnyObjectByType<PlayerMovement>();
         playerCapsule = playerMovementScript.capsule;
 
-        Destroy(gameObject, 10f);
+        Destroy(gameObject, 5f);
         Physics.IgnoreCollision(flareCollider, playerCapsule);
         rb.isKinematic = false;
         noiseOffset = Random.Range(0f, 100);
+
     }
 
     void Update()
@@ -56,6 +59,21 @@ public class FlareProjectile : MonoBehaviour
                 transform.SetParent(collision.collider.transform, true);
                 Debug.Log("PANEL HIT");
                 Destroy(collision.collider.gameObject);
+                turrets = collision.collider.GetComponent <PanelLink>().turrets;
+                doors = collision.collider.GetComponent<PanelLink>().doors;
+
+                foreach (GameObject turret in turrets)
+                {
+                    turret.GetComponent<TurretAim>().enabled = false;
+                    turret.GetComponent<Bullet>().enabled = false;
+                    turret.GetComponent<LightControl>().enabled = false;
+                }
+                
+                foreach (Door door in doors)
+                {
+                    door.open = true;
+                }
+            }
             }
 
             else
@@ -66,4 +84,3 @@ public class FlareProjectile : MonoBehaviour
         }
     }
 
-}
