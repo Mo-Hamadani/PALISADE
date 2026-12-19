@@ -1,16 +1,13 @@
 using System.Collections.Generic;
-using System.Reflection.Metadata;
-using System.Reflection.Metadata.Ecma335;
 using UnityEngine;
-using UnityEngine.Assemblies;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
 [RequireComponent(typeof(UIDocument))]
 public class MenuController : MonoBehaviour
 {
-    private Button PlayButton, SettingsButton, QuitButton, BackButton;
-    private VisualElement Buttons, SettingsPanel, Title;
+    private Button PlayButton, SettingsButton, CreditsButton, QuitButton, BackButton, CreditsBackButton;
+    private VisualElement Buttons, SettingsPanel, CreditsPanel, Title;
     private Slider VolumeSlider;
     private DropdownField ResolutionDropDown, FPSDropDown;
     private Toggle FullScreenToggle, FPSToggle;
@@ -27,11 +24,14 @@ public class MenuController : MonoBehaviour
         var root = GetComponent<UIDocument>().rootVisualElement;
         PlayButton = root.Q<Button>("PlayButton");
         SettingsButton = root.Q<Button>("SettingsButton");
+        CreditsButton = root.Q<Button>("CreditsButton");
         QuitButton = root.Q<Button>("QuitButton");
         BackButton = root.Q<Button>("BackButton");
+        CreditsBackButton = root.Q<Button>("CreditsBackButton");
         Title = root.Q<VisualElement>("Title");
         Buttons = root.Q<VisualElement>("Buttons");
         SettingsPanel = root.Q<VisualElement>("SettingsPanel");
+        CreditsPanel = root.Q<VisualElement>("CreditsPanel");
         VolumeSlider = root.Q<Slider>("VolumeSlider");
         ResolutionDropDown = root.Q<DropdownField>("ResolutionDropDown");
         FPSDropDown = root.Q<DropdownField>("FPSDropDown");
@@ -47,11 +47,14 @@ public class MenuController : MonoBehaviour
         VolumeSlider.SetValueWithoutNotify(AudioListener.volume);
         FPSLabel.style.display = DisplayStyle.None;
         SettingsPanel.style.display = DisplayStyle.None;
+        CreditsPanel.style.display = DisplayStyle.None;
 
         PlayButton.clicked += OnPlayClicked;
         SettingsButton.clicked += OnSettingsClicked;
+        CreditsButton.clicked += OnCreditsClicked;
         QuitButton.clicked += OnQuitClicked;
         BackButton.clicked += OnBackClicked;
+        CreditsBackButton.clicked += OnCreditsBackClicked;
         VolumeSlider.RegisterValueChangedCallback(OnVolumeChanged);
         ResolutionDropDown.RegisterValueChangedCallback(OnResolutionChanged);
         FPSDropDown.RegisterValueChangedCallback(OnFPSChanged);
@@ -63,15 +66,17 @@ public class MenuController : MonoBehaviour
     {
         PlayButton.clicked -= OnPlayClicked;
         SettingsButton.clicked -= OnSettingsClicked;
+        CreditsButton.clicked -= OnCreditsClicked;
         QuitButton.clicked -= OnQuitClicked;
         BackButton.clicked -= OnBackClicked;
+        CreditsBackButton.clicked -= OnCreditsBackClicked;
         VolumeSlider.UnregisterValueChangedCallback(OnVolumeChanged);
         ResolutionDropDown.UnregisterValueChangedCallback(OnResolutionChanged);
         FPSDropDown.UnregisterValueChangedCallback(OnFPSChanged);
         FullScreenToggle.UnregisterValueChangedCallback(OnFullScreenChanged);
         FPSToggle.UnregisterValueChangedCallback(OnShowFPSChanged);
-
     }
+
     private void Update()
     {
         if (FPSLabel.style.display == DisplayStyle.None) return;
@@ -140,34 +145,51 @@ public class MenuController : MonoBehaviour
     {
         FPSLabel.style.display = evt.newValue ? DisplayStyle.Flex : DisplayStyle.None;
     }
-    
+
     private void OnVolumeChanged(ChangeEvent<float> evt)
     {
         AudioListener.volume = evt.newValue;
     }
-    private void OnPlayClicked() 
+
+    private void OnPlayClicked()
     {
         SceneManager.LoadScene("TEST_MO");
     }
+
     private void OnSettingsClicked()
     {
         Title.style.display = DisplayStyle.None;
         Buttons.style.display = DisplayStyle.None;
         SettingsPanel.style.display = DisplayStyle.Flex;
     }
-    
+
     private void OnBackClicked()
     {
         SettingsPanel.style.display = DisplayStyle.None;
         Title.style.display = DisplayStyle.Flex;
         Buttons.style.display = DisplayStyle.Flex;
     }
+
+    private void OnCreditsClicked()
+    {
+        Title.style.display = DisplayStyle.None;
+        Buttons.style.display = DisplayStyle.None;
+        CreditsPanel.style.display = DisplayStyle.Flex;
+    }
+
+    private void OnCreditsBackClicked()
+    {
+        CreditsPanel.style.display = DisplayStyle.None;
+        Title.style.display = DisplayStyle.Flex;
+        Buttons.style.display = DisplayStyle.Flex;
+    }
+
     private void OnQuitClicked()
     {
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
 #else
-Application.Quit();
+        Application.Quit();
 #endif
     }
 }

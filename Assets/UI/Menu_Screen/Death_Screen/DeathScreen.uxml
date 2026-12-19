@@ -1,0 +1,10 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:Template name="SettingsPanel" src="project://database/Assets/UI/Menu_Screen/SettingsPanel.uxml?fileID=9197481963319205126&amp;guid=c861485d9e1a5de4cab7fa37e10d4b7d&amp;type=3#SettingsPanel"/>
+    <Style src="project://database/Assets/UI/Menu_Screen/StyleMenu.uss?fileID=7433441132597879392&amp;guid=7d88aacca03be4b49ae2707e996f7b3d&amp;type=3#StyleMenu"/>
+    <ui:VisualElement name="DeathPanel" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/UI/Menu_Screen/Death_Screen/Death_Screen.png?fileID=2800000&amp;guid=9f865c4932c03e64ab8d32632e05a069&amp;type=3#Death_Screen&quot;); position: absolute; top: 0; right: 0; bottom: 0; left: 0;">
+        <ui:Button text="Button" name="Respawn" class="menu-button" style="background-image: url(&quot;project://database/Assets/UI/Death_Screen/Death_Respawn.png?fileID=2800000&amp;guid=bb97d47d08c0b39498f6d0acfc8e8025&amp;type=3#Death_Respawn&quot;); width: 41%; -unity-background-image-tint-color: rgb(255, 255, 255); background-color: rgba(0, 0, 0, 0); height: 46%; left: 219px; top: -1px;"/>
+        <ui:Button text="Button" name="Options" class="menu-button" style="background-image: url(&quot;project://database/Assets/UI/Death_Screen/Death_Options.png?fileID=2800000&amp;guid=abeccbb06b71db14eb0d96a190cc6cca&amp;type=3#Death_Options&quot;); width: 41%; height: 46%; left: 219px; top: -31px; background-color: rgba(0, 0, 0, 0);"/>
+        <ui:Button text="Button" name="Quit" class="menu-button" style="background-image: url(&quot;project://database/Assets/UI/Death_Screen/Death_Quit.png?fileID=2800000&amp;guid=9bbad28ef00659b47aba2ab733990f5e&amp;type=3#Death_Quit&quot;); background-color: rgba(0, 0, 0, 0); width: 41%; height: 46%; left: 219px; top: -54px;"/>
+        <ui:Instance template="SettingsPanel" name="SettingsPanel" style="display: none; position: absolute; top: 0; right: 0; bottom: 0; left: 0;"/>
+    </ui:VisualElement>
+</ui:UXML>
