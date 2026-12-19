@@ -1,24 +1,35 @@
+using UnityEditorInternal.VersionControl;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UIElements;
+
+[RequireComponent(typeof(UIDocument))]
 public class DeathScreenManager : MonoBehaviour
 {
-    [SerializeField] private GameObject deathScreen;
-
-    public void ShowDeathScreen()
+    private void OnEnable()
     {
-        deathScreen.SetActive(true);
-        Time.timeScale = 0f; //pauses the game
-        Cursor.lockState = CursorLockMode.None; //frees the mouse for use
-        Cursor.visible = true;
+        var root = GetComponent<UIDocument>().rootVisualElement;
+
+        Hook(root, "RespawnButton", Respawn);
+        Hook(root, "QuitButton", Quit);
     }
 
-    public void Respawn()
+    void Hook(VisualElement root, string buttonName, System.Action action)
+    {
+        var button = root.Q<Button>(buttonName);
+        if (button == null)
+        {
+            Debug.LogWarning("Death Screen: no button named" + buttonName);
+            return;
+        }
+        button.clicked += action;
+    }
+    void Respawn()
     {
         Time.timeScale = 1f; //unpause before reloading
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
-
-    public void Quit()
+    void Quit()
     {
         Time.timeScale = 1f;
 #if UNITY_EDITOR

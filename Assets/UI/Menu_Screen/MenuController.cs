@@ -153,7 +153,7 @@ public class MenuController : MonoBehaviour
 
     private void OnPlayClicked()
     {
-        SceneManager.LoadScene("TEST_MO");
+        SceneManager.LoadScene("FinalLayout");
     }
 
     private void OnSettingsClicked()
