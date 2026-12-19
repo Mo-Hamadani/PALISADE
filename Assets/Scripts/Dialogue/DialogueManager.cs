@@ -1,14 +1,20 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class DialogueManager : MonoBehaviour
 {
     public static DialogueManager Instance { get; private set; }
 
-    [SerializeField] private GameObject panel;
-    [SerializeField] private TMP_Text text;
+    [System.Serializable]
+    public class SpeakerUI
+    {
+        public GameObject panel;
+        public TMP_Text text;
+    }
+
+    [SerializeField] private SpeakerUI playerUI;
+    [SerializeField] private SpeakerUI otherUI;
     [SerializeField] private float charactersPerSecond = 40f;
 
     private Coroutine routine;
@@ -17,41 +23,56 @@ public class DialogueManager : MonoBehaviour
     {
         if (Instance != null && Instance != this) { Destroy(gameObject); return; }
         Instance = this;
-        panel.SetActive(false);
+        HideAll();
     }
 
-    public void Play(string[] lines, float secondsPerLine)
+    public void Play(DialogueLine[] lines, float secondsPerLine)
     {
         if (lines == null || lines.Length == 0) return;
         if (routine != null) StopCoroutine(routine);
         routine = StartCoroutine(PlayLines(lines, secondsPerLine));
     }
-    private IEnumerator PlayLines(string[]lines, float secondsPerLine)
+    private IEnumerator PlayLines(DialogueLine[] lines, float secondsPerLine)
     {
-        panel.SetActive(true);
-        foreach (string line in lines)
+        foreach (DialogueLine line in lines)
         {
-            yield return TypeLine(line);
+            SpeakerUI ui = GetUI(line.speaker);
+
+            HideAll();
+            ui.panel.SetActive(true);
+
+            yield return TypeLine(ui.text, line.text);
             yield return new WaitForSeconds(secondsPerLine);
         }
-        panel.SetActive(false);
+
+        HideAll();
         routine = null;
     }
 
-    private IEnumerator TypeLine(string line)
+    private IEnumerator TypeLine(TMP_Text target, string line)
     {
-        text.text = line;
-        text.maxVisibleCharacters = 0;
-        text.ForceMeshUpdate();
+        target.text = line;
+        target.maxVisibleCharacters = 0;
+        target.ForceMeshUpdate();
 
-        int total = text.textInfo.characterCount;
+        int total = target.textInfo.characterCount;
         float delay = 1f / charactersPerSecond;
 
         for (int i = 1; i <= total; i++)
         {
-            text.maxVisibleCharacters = i;
+            target.maxVisibleCharacters = i;
             yield return new WaitForSeconds(delay);
         }
     }
 
+    private SpeakerUI GetUI(Speaker speaker)
+    {
+        return speaker == Speaker.Player ? playerUI : otherUI;
+    }
+
+    private void HideAll()
+    {
+        playerUI.panel.SetActive(false);
+        otherUI.panel.SetActive(false);
+    }
 }
