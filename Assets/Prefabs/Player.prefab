@@ -165,6 +165,7 @@ MonoBehaviour:
   IsDamaged: 0
   ScreenEffect: {fileID: 8298624652070453103, guid: 8d1cbc005b1a7294bab7bb52df0733b8, type: 3}
   HeartSound: {fileID: 8300000, guid: 7ae417b131355b14cb963405b650e0a7, type: 3}
+  DeathScreenUI: {fileID: 0}
 --- !u!82 &2970789525549262070
 AudioSource:
   m_ObjectHideFlags: 0

@@ -2441,6 +2441,63 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 7689178626803083271, guid: 449e41f89d9732442ac05d547da399da, type: 3}
   m_PrefabInstance: {fileID: 1444450746}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1549265087
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1783855616512770543, guid: 68bbed7c15012194d94bb3e65872100f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -5.335404
+      objectReference: {fileID: 0}
+    - target: {fileID: 1783855616512770543, guid: 68bbed7c15012194d94bb3e65872100f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.17
+      objectReference: {fileID: 0}
+    - target: {fileID: 1783855616512770543, guid: 68bbed7c15012194d94bb3e65872100f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.3828515
+      objectReference: {fileID: 0}
+    - target: {fileID: 1783855616512770543, guid: 68bbed7c15012194d94bb3e65872100f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 1783855616512770543, guid: 68bbed7c15012194d94bb3e65872100f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1783855616512770543, guid: 68bbed7c15012194d94bb3e65872100f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1783855616512770543, guid: 68bbed7c15012194d94bb3e65872100f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 1783855616512770543, guid: 68bbed7c15012194d94bb3e65872100f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1783855616512770543, guid: 68bbed7c15012194d94bb3e65872100f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1783855616512770543, guid: 68bbed7c15012194d94bb3e65872100f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 5215687406065018569, guid: 68bbed7c15012194d94bb3e65872100f, type: 3}
+      propertyPath: m_Name
+      value: Health Pickup
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 68bbed7c15012194d94bb3e65872100f, type: 3}
 --- !u!1 &1570849147
 GameObject:
   m_ObjectHideFlags: 0
@@ -3202,3 +3259,4 @@ SceneRoots:
   - {fileID: 8613730388185960708}
   - {fileID: 1133290392}
   - {fileID: 428841013}
+  - {fileID: 1549265087}

@@ -7742,7 +7742,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &888890876
 Transform:
   m_ObjectHideFlags: 0
@@ -39679,6 +39679,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -3041052502569064285, guid: 1cea35d8e9cd1cc4095a88d67f56a235, type: 3}
+      propertyPath: DeathScreenUI
+      value: 
+      objectReference: {fileID: 888890875}
     - target: {fileID: 292679835259788905, guid: 1cea35d8e9cd1cc4095a88d67f56a235, type: 3}
       propertyPath: m_Name
       value: Player
@@ -39719,21 +39723,17 @@ PrefabInstance:
       propertyPath: leftHand
       value: 
       objectReference: {fileID: 937358612}
-    - target: {fileID: 2239200609732235408, guid: 1cea35d8e9cd1cc4095a88d67f56a235, type: 3}
-      propertyPath: crouchHeight
-      value: 0.6
-      objectReference: {fileID: 0}
     - target: {fileID: 7323850853842873473, guid: 1cea35d8e9cd1cc4095a88d67f56a235, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -19.48
+      value: -200.87
       objectReference: {fileID: 0}
     - target: {fileID: 7323850853842873473, guid: 1cea35d8e9cd1cc4095a88d67f56a235, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 20.76
+      value: 13.85
       objectReference: {fileID: 0}
     - target: {fileID: 7323850853842873473, guid: 1cea35d8e9cd1cc4095a88d67f56a235, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 11.53
+      value: 20.02
       objectReference: {fileID: 0}
     - target: {fileID: 7323850853842873473, guid: 1cea35d8e9cd1cc4095a88d67f56a235, type: 3}
       propertyPath: m_LocalRotation.w
