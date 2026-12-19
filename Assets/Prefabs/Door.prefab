@@ -10,15 +10,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: ea1e8c107d68c5b4380804437dbcc5f2, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 9.432622
+      value: -4.437041
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ea1e8c107d68c5b4380804437dbcc5f2, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.57
+      value: 1.5013038
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ea1e8c107d68c5b4380804437dbcc5f2, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 3.7795675
+      value: 11.257518
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ea1e8c107d68c5b4380804437dbcc5f2, type: 3}
       propertyPath: m_LocalRotation.w
@@ -48,6 +48,38 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: ea1e8c107d68c5b4380804437dbcc5f2, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: c85cb06a24952944eb9bfb5d999a53fc, type: 2}
+    - target: {fileID: -7511558181221131132, guid: ea1e8c107d68c5b4380804437dbcc5f2, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: c52d1697553c1414db455c6d79afde23, type: 2}
+    - target: {fileID: -7511558181221131132, guid: ea1e8c107d68c5b4380804437dbcc5f2, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: afe76f1dd1509904fa704f9dbde4b748, type: 2}
+    - target: {fileID: -7511558181221131132, guid: ea1e8c107d68c5b4380804437dbcc5f2, type: 3}
+      propertyPath: 'm_Materials.Array.data[3]'
+      value: 
+      objectReference: {fileID: 2100000, guid: b13d0570764e6f64ab82187288734e99, type: 2}
+    - target: {fileID: -7511558181221131132, guid: ea1e8c107d68c5b4380804437dbcc5f2, type: 3}
+      propertyPath: 'm_Materials.Array.data[4]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 654661e9006eed644ab872f18aa10519, type: 2}
+    - target: {fileID: -7511558181221131132, guid: ea1e8c107d68c5b4380804437dbcc5f2, type: 3}
+      propertyPath: 'm_Materials.Array.data[5]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 46eb882d37ae9954cac310124a4a3555, type: 2}
+    - target: {fileID: -7511558181221131132, guid: ea1e8c107d68c5b4380804437dbcc5f2, type: 3}
+      propertyPath: 'm_Materials.Array.data[6]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0adad9b46330cdc4f81af93a1ec98915, type: 2}
+    - target: {fileID: -7511558181221131132, guid: ea1e8c107d68c5b4380804437dbcc5f2, type: 3}
+      propertyPath: 'm_Materials.Array.data[7]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0adad9b46330cdc4f81af93a1ec98915, type: 2}
     - target: {fileID: 919132149155446097, guid: ea1e8c107d68c5b4380804437dbcc5f2, type: 3}
       propertyPath: m_Name
       value: Door
@@ -155,6 +187,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 8878f84418b84ac4695128c4cff7832e, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: cedd8886d4826ce4fb4bef087e5417ea, type: 2}
+    - target: {fileID: -7511558181221131132, guid: 8878f84418b84ac4695128c4cff7832e, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ec4a1dd721674154f8664c85fc3aeb4f, type: 2}
+    - target: {fileID: -7511558181221131132, guid: 8878f84418b84ac4695128c4cff7832e, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 667d8ee777d61ae4baca2befc9ed437f, type: 2}
+    - target: {fileID: -7511558181221131132, guid: 8878f84418b84ac4695128c4cff7832e, type: 3}
+      propertyPath: 'm_Materials.Array.data[3]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0922962a69f6bd043916a2d083949855, type: 2}
+    - target: {fileID: -7511558181221131132, guid: 8878f84418b84ac4695128c4cff7832e, type: 3}
+      propertyPath: 'm_Materials.Array.data[4]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 09d165139d99e4f4b804c07590f0e492, type: 2}
     - target: {fileID: 919132149155446097, guid: 8878f84418b84ac4695128c4cff7832e, type: 3}
       propertyPath: m_Name
       value: door_0
