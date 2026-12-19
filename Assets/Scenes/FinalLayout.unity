@@ -16878,6 +16878,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Small Roamer (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 7422925866859255379, guid: e615584b6b784c642b72d5fdf3cf416f, type: 3}
+      propertyPath: left
+      value: 
+      objectReference: {fileID: 5895540913150188443, guid: 7406f2756e1b1e248859f9d7481f0a32, type: 3}
+    - target: {fileID: 7422925866859255379, guid: e615584b6b784c642b72d5fdf3cf416f, type: 3}
+      propertyPath: right
+      value: 
+      objectReference: {fileID: 4699842155992170130, guid: 13e072bb59d419a46957a1e1186296ef, type: 3}
     - target: {fileID: 7887297450771516420, guid: e615584b6b784c642b72d5fdf3cf416f, type: 3}
       propertyPath: m_LocalPosition.x
       value: -181.14
