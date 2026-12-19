@@ -12,7 +12,7 @@ public class Inventory : MonoBehaviour
     float YPosition = 0f;
     float startY = 0f;
 
-    bool hasSyringe = true;
+    public bool hasSyringe = true;
 
     void Start()
     {
@@ -38,10 +38,11 @@ public class Inventory : MonoBehaviour
         }
 
 
-        if (Mouse.current.leftButton.wasPressedThisFrame && open && playerDamagedScript.IsDamaged)
+        if (Mouse.current.leftButton.wasPressedThisFrame && open && playerDamagedScript.IsDamaged && hasSyringe)
         {
             syringe.GetComponent<Image>().enabled = false;
             playerDamagedScript.heal();
+            hasSyringe = false;
 
         }
 
@@ -60,5 +61,11 @@ public class Inventory : MonoBehaviour
 
         
         transform.position = new Vector3 (transform.position.x, targetY, transform.position.z);
+    }
+
+    public void SyringePickup()
+    {
+        syringe.GetComponent<Image>().enabled = true;
+        hasSyringe = true;
     }
 }
