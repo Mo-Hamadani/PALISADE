@@ -1,40 +1,37 @@
 using System.Collections.Generic;
-using System.Reflection.Metadata;
-using System.Reflection.Metadata.Ecma335;
 using UnityEngine;
-using UnityEngine.Assemblies;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
 [RequireComponent(typeof(UIDocument))]
 public class MenuController : MonoBehaviour
 {
-    [SerializeField] private string gameSceneName = "GameScene";
-
-    //references for the ui elements, filled in on the OnEnable by searching them up in the UXML
-    private Button PlayButton, SettingsButton, QuitButton, BackButton;
-    private VisualElement Buttons, SettingsPanel, Title;
+    private Button PlayButton, SettingsButton, CreditsButton, QuitButton, BackButton, CreditsBackButton;
+    private VisualElement Buttons, SettingsPanel, CreditsPanel, Title;
     private Slider VolumeSlider;
     private DropdownField ResolutionDropDown, FPSDropDown;
     private Toggle FullScreenToggle, FPSToggle;
     private Label FPSLabel;
+
     private readonly List<Vector2Int> resolutions = new List<Vector2Int>();
     private readonly int[] fpsOptions = { 30, 60, 120, 144, 240, -1 };
 
-    private float fpsTimer; //calculates the FPS rate for the counter
+    private float fpsTimer;
     private int framecount;
 
     private void OnEnable()
     {
-        //finds all the elements by their name in the ui builder 
         var root = GetComponent<UIDocument>().rootVisualElement;
         PlayButton = root.Q<Button>("PlayButton");
         SettingsButton = root.Q<Button>("SettingsButton");
+        CreditsButton = root.Q<Button>("CreditsButton");
         QuitButton = root.Q<Button>("QuitButton");
         BackButton = root.Q<Button>("BackButton");
+        CreditsBackButton = root.Q<Button>("CreditsBackButton");
         Title = root.Q<VisualElement>("Title");
         Buttons = root.Q<VisualElement>("Buttons");
         SettingsPanel = root.Q<VisualElement>("SettingsPanel");
+        CreditsPanel = root.Q<VisualElement>("CreditsPanel");
         VolumeSlider = root.Q<Slider>("VolumeSlider");
         ResolutionDropDown = root.Q<DropdownField>("ResolutionDropDown");
         FPSDropDown = root.Q<DropdownField>("FPSDropDown");
@@ -42,23 +39,22 @@ public class MenuController : MonoBehaviour
         FPSToggle = root.Q<Toggle>("ShowFPSToggle");
         FPSLabel = root.Q<Label>("FPSLabel");
 
-        //sets up the options you can select in the drop downs
         SetupResolutionDropDown();
         SetupFPSDropDown();
 
         FullScreenToggle.SetValueWithoutNotify(Screen.fullScreen);
         FPSToggle.SetValueWithoutNotify(false);
         VolumeSlider.SetValueWithoutNotify(AudioListener.volume);
-
-        //hides the fps and settings panel by default till selected
         FPSLabel.style.display = DisplayStyle.None;
         SettingsPanel.style.display = DisplayStyle.None;
+        CreditsPanel.style.display = DisplayStyle.None;
 
-        //calls the event for each element when interacted with
         PlayButton.clicked += OnPlayClicked;
         SettingsButton.clicked += OnSettingsClicked;
+        CreditsButton.clicked += OnCreditsClicked;
         QuitButton.clicked += OnQuitClicked;
         BackButton.clicked += OnBackClicked;
+        CreditsBackButton.clicked += OnCreditsBackClicked;
         VolumeSlider.RegisterValueChangedCallback(OnVolumeChanged);
         ResolutionDropDown.RegisterValueChangedCallback(OnResolutionChanged);
         FPSDropDown.RegisterValueChangedCallback(OnFPSChanged);
@@ -68,25 +64,26 @@ public class MenuController : MonoBehaviour
 
     private void OnDisable()
     {
-        //unhooks the events so nothing is calle multiple times
         PlayButton.clicked -= OnPlayClicked;
         SettingsButton.clicked -= OnSettingsClicked;
+        CreditsButton.clicked -= OnCreditsClicked;
         QuitButton.clicked -= OnQuitClicked;
         BackButton.clicked -= OnBackClicked;
+        CreditsBackButton.clicked -= OnCreditsBackClicked;
         VolumeSlider.UnregisterValueChangedCallback(OnVolumeChanged);
         ResolutionDropDown.UnregisterValueChangedCallback(OnResolutionChanged);
         FPSDropDown.UnregisterValueChangedCallback(OnFPSChanged);
         FullScreenToggle.UnregisterValueChangedCallback(OnFullScreenChanged);
         FPSToggle.UnregisterValueChangedCallback(OnShowFPSChanged);
-
     }
-    private void Update() //runs the fps system every frame
+
+    private void Update()
     {
-        if (FPSLabel.style.display == DisplayStyle.None) return;  // doesn't check the frame rate if the label is hidden
+        if (FPSLabel.style.display == DisplayStyle.None) return;
 
         framecount++;
-        fpsTimer += Time.unscaledDeltaTime; //counts the frames in real time
-        if (fpsTimer >= 0.5f) // works out the average fps and updates the visible label
+        fpsTimer += Time.unscaledDeltaTime;
+        if (fpsTimer >= 0.5f)
         {
             FPSLabel.text = Mathf.RoundToInt(framecount / fpsTimer) + " FPS";
             framecount = 0;
@@ -94,7 +91,7 @@ public class MenuController : MonoBehaviour
         }
     }
 
-    private void SetupResolutionDropDown() //sets the resolution dropdown options with res the screen supports
+    private void SetupResolutionDropDown()
     {
         var choices = new List<string>();
         resolutions.Clear();
@@ -102,18 +99,18 @@ public class MenuController : MonoBehaviour
         foreach (var r in Screen.resolutions)
         {
             var size = new Vector2Int(r.width, r.height);
-            if (resolutions.Contains(size)) continue; //avoids duplicate resolutions
+            if (resolutions.Contains(size)) continue;
             resolutions.Add(size);
             choices.Add(r.width + " x " + r.height);
         }
 
-        ResolutionDropDown.choices = choices; // sets the selected res to the current
+        ResolutionDropDown.choices = choices;
 
         int current = resolutions.IndexOf(new Vector2Int(Screen.width, Screen.height));
         ResolutionDropDown.index = current >= 0 ? current : resolutions.Count - 1;
     }
 
-    private void SetupFPSDropDown() //sets up the fps limit from the fps options array
+    private void SetupFPSDropDown()
     {
         var choices = new List<string>();
         foreach (int f in fpsOptions)
@@ -131,51 +128,68 @@ public class MenuController : MonoBehaviour
         Screen.SetResolution(size.x, size.y, Screen.fullScreenMode);
     }
 
-    private void OnFullScreenChanged(ChangeEvent<bool> evt) //switches between window mode full screen and boarderless fullscreen
+    private void OnFullScreenChanged(ChangeEvent<bool> evt)
     {
         Screen.fullScreenMode = evt.newValue
             ? FullScreenMode.FullScreenWindow
             : FullScreenMode.Windowed;
     }
 
-    private void OnFPSChanged(ChangeEvent<string> evt) // sets the fps cap
+    private void OnFPSChanged(ChangeEvent<string> evt)
     {
         QualitySettings.vSyncCount = 0;
         Application.targetFrameRate = fpsOptions[FPSDropDown.index];
     }
 
-    private void OnShowFPSChanged(ChangeEvent<bool> evt) //toggle fps on and off
+    private void OnShowFPSChanged(ChangeEvent<bool> evt)
     {
         FPSLabel.style.display = evt.newValue ? DisplayStyle.Flex : DisplayStyle.None;
     }
-    
-    private void OnVolumeChanged(ChangeEvent<float> evt) //sets the master audio for all audio
+
+    private void OnVolumeChanged(ChangeEvent<float> evt)
     {
         AudioListener.volume = evt.newValue;
     }
-    private void OnPlayClicked() //loads game scene
+
+    private void OnPlayClicked()
     {
         SceneManager.LoadScene("TEST_MO");
     }
-    private void OnSettingsClicked() //hides title and main button and shows the settings pannel
+
+    private void OnSettingsClicked()
     {
         Title.style.display = DisplayStyle.None;
         Buttons.style.display = DisplayStyle.None;
         SettingsPanel.style.display = DisplayStyle.Flex;
     }
-    
-    private void OnBackClicked() //goes back to the main menu from settings
+
+    private void OnBackClicked()
     {
         SettingsPanel.style.display = DisplayStyle.None;
         Title.style.display = DisplayStyle.Flex;
         Buttons.style.display = DisplayStyle.Flex;
     }
-    private void OnQuitClicked() //closes the game
+
+    private void OnCreditsClicked()
+    {
+        Title.style.display = DisplayStyle.None;
+        Buttons.style.display = DisplayStyle.None;
+        CreditsPanel.style.display = DisplayStyle.Flex;
+    }
+
+    private void OnCreditsBackClicked()
+    {
+        CreditsPanel.style.display = DisplayStyle.None;
+        Title.style.display = DisplayStyle.Flex;
+        Buttons.style.display = DisplayStyle.Flex;
+    }
+
+    private void OnQuitClicked()
     {
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
 #else
-Application.Quit();
+        Application.Quit();
 #endif
     }
 }
