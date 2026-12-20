@@ -16003,7 +16003,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AmbientManager
   defaultZone: {fileID: 1375451171}
-  mixerGroup: {fileID: 0}
+  mixerGroup: {fileID: 24300002, guid: 8184d4d8901c4154daf07466931dd334, type: 2}
 --- !u!4 &1084673912
 Transform:
   m_ObjectHideFlags: 0
@@ -26948,7 +26948,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_TargetDisplay: 0
 --- !u!1 &1870444375
 GameObject:
@@ -73360,6 +73360,10 @@ PrefabInstance:
       propertyPath: leftHand
       value: 
       objectReference: {fileID: 937358612}
+    - target: {fileID: 2970789525549262070, guid: 1cea35d8e9cd1cc4095a88d67f56a235, type: 3}
+      propertyPath: OutputAudioMixerGroup
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 7323850853842873473, guid: 1cea35d8e9cd1cc4095a88d67f56a235, type: 3}
       propertyPath: m_LocalPosition.x
       value: -18.773
