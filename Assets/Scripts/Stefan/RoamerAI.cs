@@ -22,23 +22,23 @@ public class RoamerAI : MonoBehaviour
 
 
     Vector3 Lastpos = Vector3.zero;
+    Vector3 DistanceToFlare;
     int count;
     bool deaggro = false;
     int deaggrocount = 0;
+    bool Approaching = true;
 
-    RatAI Ratscript;
 
     private void Awake()
     {
         player = FindAnyObjectByType<PlayerMovement>().transform;
-        agent = GetComponent<NavMeshAgent>();
-        Ratscript = FindAnyObjectByType<RatAI>();
-        
+        agent = GetComponent<NavMeshAgent>();  
     }
 
     private void Update()
     {
         playerInSightRange = false;
+
         //Unsticks stuipid AI
         Vector3 pos = transform.position;
         if (Lastpos != pos)
@@ -48,20 +48,21 @@ public class RoamerAI : MonoBehaviour
         if (pos == Lastpos)
         {
             count += 1;
-            if (count >= 20)
+            if (count >= 30)
             {
                 //change walkpoint
                 SearchWalkPoint();
                 count = 0;
             }
         }
+        Lastpos = pos;
+        /////
 
-
-        //Flare detection
-        Collider[] flares = Physics.OverlapSphere(transform.position, 20f, whatIsFlare);
+        //Flare detection ///////
+        Collider[] flares = Physics.OverlapSphere(transform.position, sightRange, whatIsFlare);
         if (flares.Length > 0)
         {
-            Approach(GetClosest(flares).transform.position, flares.Length);
+            Approach(GetClosest(flares).transform.position, count);
             return;
         }
         /////////          /////////
@@ -78,6 +79,7 @@ public class RoamerAI : MonoBehaviour
             //Add to deaggro count if player is unreachable
             if (Physics.Raycast(player.position, Vector3.down, 1f, whatIsObstacle))
             {
+
                 deaggrocount ++;
                 if (deaggrocount >= 300 * Time.deltaTime)
                 {
@@ -86,10 +88,9 @@ public class RoamerAI : MonoBehaviour
                 }
             }
         }
-        //Patrols if deaggro is true
+        //Patrols if deaggro is true or player not in range
         if (!playerInSightRange) Patrolling();
         else ChasePlayer();
-        Lastpos = pos;
     }
 
 
@@ -107,18 +108,25 @@ public class RoamerAI : MonoBehaviour
     }
 
 
-    void Approach(Vector3 flarePos, int flarelength)
+    void Approach(Vector3 flarePos, int count)
     {
-        float randomX = Random.Range(-2f, 2f);
-        float randomZ = Random.Range(-2f, 2f);
+        float randomX = Random.Range(-1f, 1f);
+        float randomZ = Random.Range(-1f, 1f);
         Vector3 offset = new Vector3(randomX, 0f, randomZ);
         Vector3 targetPosition = flarePos + offset;
-        // Snap to the NavMesh so the destination is valid
-        if (NavMesh.SamplePosition(targetPosition, out NavMeshHit hit, 5f, NavMesh.AllAreas))
-        {
+        //Hovers around or tries to reach flare
+        if ((NavMesh.SamplePosition(targetPosition, out NavMeshHit hit, 5f, NavMesh.AllAreas))&&Approaching)
+        {   
+            Approaching = false;
             walkpoint = hit.position;
-            //walkPointSet = true;
             agent.SetDestination(walkpoint);
+        }
+        DistanceToFlare = transform.position - walkpoint;
+        //Classic unsticky 
+        if (DistanceToFlare.magnitude < 0.5f || count > 10)
+        {
+            Debug.Log("DistanceToFlare.magnitude < 0.5f or count bailout");
+            Approaching = true;
         }
     }
 
@@ -126,15 +134,10 @@ public class RoamerAI : MonoBehaviour
     private void Patrolling()
     {
         if (!walkPointSet) SearchWalkPoint();
-
-        if (walkPointSet)
-            agent.SetDestination(walkpoint);
-            walkPointSet = true;
-
         Vector3 distanceToWalkpoint = transform.position - walkpoint;
 
         //Walkpoint reached
-        if (distanceToWalkpoint.magnitude < 1f)
+        if (distanceToWalkpoint.magnitude < 1.5f)
             walkPointSet = false;
     }
 
@@ -147,7 +150,7 @@ public class RoamerAI : MonoBehaviour
             return;
 
         NavMeshPath path = new NavMeshPath();
-
+    // Finds points to walk at the outer edge of its range
         for (int i = 0; i < 20; i++)
         {
             float angle = Random.Range(0f, Mathf.PI * 2f);
@@ -161,70 +164,17 @@ public class RoamerAI : MonoBehaviour
             if (!agent.CalculatePath(hit.position, path) ||
                 path.status != NavMeshPathStatus.PathComplete)
                 continue;
-
             walkpoint = hit.position;
             walkPointSet = true;
+            agent.SetDestination(walkpoint);
             return;
         }
     }
 
-    // private void SearchWalkPoint()
-    // {
-    //     float innerRange = walkPointRange / 5;
-    //     //Calculate random point in range
-    //     float randomZ = Random.value < 0.5f
-    //         ? Random.Range(-walkPointRange, -innerRange)
-    //         : Random.Range(innerRange, walkPointRange);
-    //     float randomX = Random.value < 0.5f
-    //         ? Random.Range(-walkPointRange, -innerRange)
-    //         : Random.Range(innerRange, walkPointRange);
-
-    //     walkpoint = new Vector3(transform.position.x + randomX, transform.position.y, transform.position.z + randomZ);
-    //     walkPointSet = true;
-    // }
-
-
     private void ChasePlayer()
     {
-        if (Physics.Raycast(player.position, Vector3.down, 2f, whatIsObstacle))
-        {
-            Debug.Log("Player is not on the ground");
-            Patrolling();
-        }
+        agent.SetDestination(player.position);
 
-        else
-        {
-            agent.SetDestination(player.position);
-        }
-
-    }
-
-
-    private void AttackPlayer()
-    {
-        //Make sure enemy doesn't move
-        // agent.SetDestination(transform.position);
-
-        // transform.LookAt(player);
-
-        // if (!alreadyAttacked)
-        // {
-        //     ///Attack code here
-        //     //Rigidbody rb = Instantiate(projectile, transform.position, Quaternion.identity).GetComponent<Rigidbody>();
-
-        //    // rb.AddForce(transform.forward * 32f, ForceMode.Impulse);
-        //     //rb.AddForce(transform.up * 8f, ForceMode.Impulse);
-        
-        //     /// 
-
-        //     alreadyAttacked = true;
-        //     Invoke(nameof(ResetAttack), timeBetweenAttacks);
-        // }
-    }
-
-    private void ResetAttack()
-    {
-        alreadyAttacked = false;
     }
 
     private void DestroyEnemy()
@@ -241,3 +191,46 @@ public class RoamerAI : MonoBehaviour
     }
 }
 
+
+
+    // private void SearchWalkPoint()
+    // {
+    //     float innerRange = walkPointRange / 5;
+    //     //Calculate random point in range
+    //     float randomZ = Random.value < 0.5f
+    //         ? Random.Range(-walkPointRange, -innerRange)
+    //         : Random.Range(innerRange, walkPointRange);
+    //     float randomX = Random.value < 0.5f
+    //         ? Random.Range(-walkPointRange, -innerRange)
+    //         : Random.Range(innerRange, walkPointRange);
+
+    //     walkpoint = new Vector3(transform.position.x + randomX, transform.position.y, transform.position.z + randomZ);
+    //     walkPointSet = true;
+    // }
+
+    // private void AttackPlayer()
+    // {
+    //     //Make sure enemy doesn't move
+    //     // agent.SetDestination(transform.position);
+
+    //     // transform.LookAt(player);
+
+    //     // if (!alreadyAttacked)
+    //     // {
+    //     //     ///Attack code here
+    //     //     //Rigidbody rb = Instantiate(projectile, transform.position, Quaternion.identity).GetComponent<Rigidbody>();
+
+    //     //    // rb.AddForce(transform.forward * 32f, ForceMode.Impulse);
+    //     //     //rb.AddForce(transform.up * 8f, ForceMode.Impulse);
+        
+    //     //     /// 
+
+    //     //     alreadyAttacked = true;
+    //     //     Invoke(nameof(ResetAttack), timeBetweenAttacks);
+    //     // }
+        // }
+
+        // private void ResetAttack()
+    // {
+    //     alreadyAttacked = false;
+    // }
