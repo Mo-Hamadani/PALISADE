@@ -8,7 +8,8 @@ public class RatAI : MonoBehaviour
     NavMeshAgent agent;
     public LayerMask Playermask, Flare;
 
-    [SerializeField] Transform player;
+    Transform player;
+    PlayerMovement playerMovementScript;
 
     //Patrolling
     public Vector3 walkPoint;
@@ -33,6 +34,8 @@ public class RatAI : MonoBehaviour
         int areaIndex = NavMesh.GetAreaFromName(Link);
         chaseLinkMask = 3 << areaIndex;
         SetCanUseLinks(false);
+        playerMovementScript = FindAnyObjectByType<PlayerMovement>();
+        player = playerMovementScript.transform;
     }
 
     public void SetCanUseLinks(bool canUse)
