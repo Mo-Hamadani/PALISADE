@@ -48,11 +48,14 @@ public class RoamerAI : MonoBehaviour
         if (pos == Lastpos)
         {
             count += 1;
-            if (count >= 30)
+            //Debug.Log(count);
+            if (count >= 150)
             {
                 //change walkpoint
-                SearchWalkPoint();
+                //Debug.Log("Unsticky");
                 count = 0;
+                SearchWalkPoint();
+                return;
             }
         }
         Lastpos = pos;
@@ -62,11 +65,12 @@ public class RoamerAI : MonoBehaviour
         Collider[] flares = Physics.OverlapSphere(transform.position, sightRange, whatIsFlare);
         if (flares.Length > 0)
         {
+            //Debug.Log("Sees flare");
             Approach(GetClosest(flares).transform.position, count);
             return;
         }
         /////////          /////////
-
+        //Debug.Log("Doesn't see flare");
         //No deggro if player isn't on obstacle
         if (!Physics.Raycast(player.position, Vector2.down, 2f, whatIsObstacle))
         {
@@ -83,6 +87,7 @@ public class RoamerAI : MonoBehaviour
                 deaggrocount ++;
                 if (deaggrocount >= 300 * Time.deltaTime)
                 {
+                    //Debug.Log("Deaggroed");
                     deaggro = true;
                     deaggrocount = 0;
                 }
@@ -110,41 +115,45 @@ public class RoamerAI : MonoBehaviour
 
     void Approach(Vector3 flarePos, int count)
     {
+        //Debug.Log("Approach()");
         float randomX = Random.Range(-1f, 1f);
         float randomZ = Random.Range(-1f, 1f);
         Vector3 offset = new Vector3(randomX, 0f, randomZ);
         Vector3 targetPosition = flarePos + offset;
         //Hovers around or tries to reach flare
-        if ((NavMesh.SamplePosition(targetPosition, out NavMeshHit hit, 5f, NavMesh.AllAreas))&&Approaching)
+        if (NavMesh.SamplePosition(targetPosition, out NavMeshHit hit, 5f, NavMesh.AllAreas))
         {   
             Approaching = false;
             walkpoint = hit.position;
             agent.SetDestination(walkpoint);
+            //Debug.Log("Flare target set");
         }
         DistanceToFlare = transform.position - walkpoint;
         //Classic unsticky 
-        if (DistanceToFlare.magnitude < 0.5f || count > 10)
+        if (DistanceToFlare.magnitude < 0.5f || count > 100)
         {
             Debug.Log("DistanceToFlare.magnitude < 0.5f or count bailout");
-            Approaching = true;
+            //Approaching = true;
         }
     }
 
 
     private void Patrolling()
     {
+        //Debug.Log("Patrolling");
         if (!walkPointSet) SearchWalkPoint();
         Vector3 distanceToWalkpoint = transform.position - walkpoint;
 
         //Walkpoint reached
-        if (distanceToWalkpoint.magnitude < 1.5f)
+        if (distanceToWalkpoint.magnitude < 2f)
             walkPointSet = false;
     }
 
 
     private void SearchWalkPoint()
     {
-        walkPointSet = false;
+        //Debug.Log("SearchWalkPoint");
+        //walkPointSet = false;
 
         if (!agent.isOnNavMesh)
             return;
@@ -167,12 +176,14 @@ public class RoamerAI : MonoBehaviour
             walkpoint = hit.position;
             walkPointSet = true;
             agent.SetDestination(walkpoint);
+            //Debug.Log(walkpoint);
             return;
         }
     }
 
     private void ChasePlayer()
     {
+        //Debug.Log("Chasing()");
         agent.SetDestination(player.position);
 
     }
