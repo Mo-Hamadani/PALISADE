@@ -107,8 +107,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpriteRender
   front: {fileID: 9040879190431018056, guid: 797fbaa89d2e2f74192da7a1219b388a, type: 3}
   back: {fileID: 5000927251509650613, guid: 63a8c156b20867b42b9e4586a03c4637, type: 3}
-  right: {fileID: 5895540913150188443, guid: 7406f2756e1b1e248859f9d7481f0a32, type: 3}
-  left: {fileID: 4699842155992170130, guid: 13e072bb59d419a46957a1e1186296ef, type: 3}
+  right: {fileID: 4699842155992170130, guid: 13e072bb59d419a46957a1e1186296ef, type: 3}
+  left: {fileID: 5895540913150188443, guid: 7406f2756e1b1e248859f9d7481f0a32, type: 3}
 --- !u!1 &6283853735571324691
 GameObject:
   m_ObjectHideFlags: 0
