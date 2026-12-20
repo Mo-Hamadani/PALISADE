@@ -33,6 +33,7 @@ public class AmbientManager : MonoBehaviour
 
     private void Start()
     {
+        // Start the game playing the default zone's sound.
         if (defaultZone != null) SwitchTo(defaultZone);
     }
 
@@ -53,14 +54,17 @@ public class AmbientManager : MonoBehaviour
         while (bank.sources.Count < count)
             bank.sources.Add(CreateSource("Ambient" + bank.sources.Count));
     }
-    public void EnterZone(AmbientZone zone)
+    public void EnterZone(AmbientZone zone)// Called by AmbientZone when the player walks into a zone.
     {
+
         if (zone == null) return;
         zoneStack.Remove(zone);
         zoneStack.Add(zone);
         SwitchTo(zone);
     }
     public void ExitZone(AmbientZone zone)
+    // Called by AmbientZone when the player leaves a zone.
+    // Goes back to the previous zone, or the default if there isn't one.
     {
         zoneStack.Remove(zone);
         var next = zoneStack.Count > 0 ? zoneStack[zoneStack.Count - 1] : defaultZone;
