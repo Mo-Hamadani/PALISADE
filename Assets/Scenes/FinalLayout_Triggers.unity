@@ -16006,7 +16006,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AmbientManager
   defaultZone: {fileID: 1375451171}
-  mixerGroup: {fileID: 0}
+  mixerGroup: {fileID: 24300002, guid: 8184d4d8901c4154daf07466931dd334, type: 2}
 --- !u!4 &1084673912
 Transform:
   m_ObjectHideFlags: 0
