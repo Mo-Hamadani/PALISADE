@@ -23,7 +23,7 @@ public class FlareProjectile : MonoBehaviour
         playerMovementScript = FindAnyObjectByType<PlayerMovement>();
         playerCapsule = playerMovementScript.capsule;
 
-        Destroy(gameObject, 5f);
+        Destroy(gameObject, 10f);
         Physics.IgnoreCollision(flareCollider, playerCapsule);
         rb.isKinematic = false;
         noiseOffset = Random.Range(0f, 100);

@@ -46,13 +46,8 @@ public class RatAI : MonoBehaviour
 
     void Update()
     {
-        //Checks masks of all scene objects
         PlayerSeen = Physics.CheckSphere(transform.position, PlayerSightRange, Playermask);
-        //Collider[] everything = Physics.OverlapSphere(transform.position, 20f);
-        //foreach (Collider c in everything)
-        {
-            //Debug.Log($"{c.name} | layer: {LayerMask.LayerToName(c.gameObject.layer)} | trigger: {c.isTrigger}");
-        }
+
         //Unsticks stuipid AI
         Vector3 pos = transform.position;
         if (Lastpos != pos)
@@ -71,8 +66,9 @@ public class RatAI : MonoBehaviour
             }
         }
         Lastpos = pos;
+        //
 
-        //Finds all flares
+        //Finds flares
         Collider[] flares = Physics.OverlapSphere(transform.position, 20f, Flare);
         if (flares.Length > 0)
         {
@@ -122,7 +118,6 @@ public class RatAI : MonoBehaviour
         if ((NavMesh.SamplePosition(target, out NavMeshHit hit, 4f, NavMesh.AllAreas))&&Fleeing)
         {
             Fleeing = false;
-            //Debug.Log("FLEEING");
             walkPoint = hit.position;
             walkPointSet = true;
             agent.SetDestination(walkPoint);
@@ -130,12 +125,10 @@ public class RatAI : MonoBehaviour
         DistanceToFlare = transform.position - walkPoint;
         if ((DistanceToFlare.magnitude) < 1f)
         {
-            //Debug.Log("Fleeing is false");
             Fleeing = true;
         }
         if (count >= 30 * Time.deltaTime)
-        {   
-            //Debug.Log("Resetting");
+        {  
             randomTurn = Random.Range(0, 60f);
             //RanNum = Random.Range(1, 3);
         }
@@ -157,13 +150,10 @@ public class RatAI : MonoBehaviour
         SetCanUseLinks(false);
         if (!walkPointSet) SearchWalkPoint();
 
-        //if (walkPointSet)
-            //walkPointSet = true;
         Vector3 distanceToWalkPoint = transform.position - walkPoint;
 
         if (distanceToWalkPoint.magnitude < 0.1f)
             walkPointSet = false;
-            //SearchWalkPoint();
     }
 
     private void Chasing()

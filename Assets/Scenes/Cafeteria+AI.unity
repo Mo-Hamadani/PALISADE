@@ -11407,6 +11407,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: -3.09
       objectReference: {fileID: 0}
+    - target: {fileID: 2946209138959286260, guid: 42cd9a59f540e6a408ba539f55d6de89, type: 3}
+      propertyPath: sightRange
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 2996912842666343228, guid: 42cd9a59f540e6a408ba539f55d6de89, type: 3}
       propertyPath: m_LocalPosition.y
       value: -1.7840002
@@ -11414,6 +11418,10 @@ PrefabInstance:
     - target: {fileID: 3030704266623623265, guid: 42cd9a59f540e6a408ba539f55d6de89, type: 3}
       propertyPath: m_LocalPosition.y
       value: -2.8730009
+      objectReference: {fileID: 0}
+    - target: {fileID: 3325220165471625106, guid: 42cd9a59f540e6a408ba539f55d6de89, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3328469917398892630, guid: 42cd9a59f540e6a408ba539f55d6de89, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -11431,6 +11439,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 89bc740f1c0297e41bf49c1c948540cc, type: 2}
+    - target: {fileID: 4253967054816820246, guid: 42cd9a59f540e6a408ba539f55d6de89, type: 3}
+      propertyPath: m_NavMeshData
+      value: 
+      objectReference: {fileID: 23800000, guid: acfdd807a78ceb94aa7722dc76758be5, type: 2}
     - target: {fileID: 4329680023710877349, guid: 42cd9a59f540e6a408ba539f55d6de89, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -11439,6 +11451,14 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 89bc740f1c0297e41bf49c1c948540cc, type: 2}
+    - target: {fileID: 4443421691101449991, guid: 42cd9a59f540e6a408ba539f55d6de89, type: 3}
+      propertyPath: sightRange
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 4443421691101449991, guid: 42cd9a59f540e6a408ba539f55d6de89, type: 3}
+      propertyPath: playerInAttackRange
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4500874050341469431, guid: 42cd9a59f540e6a408ba539f55d6de89, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -11495,6 +11515,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7082850040443749958, guid: 42cd9a59f540e6a408ba539f55d6de89, type: 3}
+      propertyPath: m_NavMeshData
+      value: 
+      objectReference: {fileID: 23800000, guid: f70f795f911904547b2afc25f30eca74, type: 2}
     - target: {fileID: 7245016195228433268, guid: 42cd9a59f540e6a408ba539f55d6de89, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -11507,6 +11531,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 3407f27f662862445bfac81c3d1defe7, type: 2}
+    - target: {fileID: 8893170642674919615, guid: 42cd9a59f540e6a408ba539f55d6de89, type: 3}
+      propertyPath: sightRange
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 9208440598581869683, guid: 42cd9a59f540e6a408ba539f55d6de89, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
