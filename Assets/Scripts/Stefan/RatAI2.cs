@@ -72,7 +72,7 @@ public class RatAI : MonoBehaviour
         //
 
         //Finds flares
-        Collider[] flares = Physics.OverlapSphere(transform.position, 20f, Flare);
+        Collider[] flares = Physics.OverlapSphere(transform.position, PlayerSightRange, Flare);
         if (flares.Length > 0)
         {
             //Debug.Log("Flares Detected: " + flares.Length);
@@ -133,7 +133,7 @@ public class RatAI : MonoBehaviour
         if (count >= 30 * Time.deltaTime)
         {  
             randomTurn = Random.Range(0, 60f);
-            //RanNum = Random.Range(1, 3);
+            RanNum = Random.Range(1, 3);
         }
     }
 
@@ -150,7 +150,7 @@ public class RatAI : MonoBehaviour
 
     private void Patrolling()
     {
-        SetCanUseLinks(false);
+        //SetCanUseLinks(false);
         if (!walkPointSet) SearchWalkPoint();
 
         Vector3 distanceToWalkPoint = transform.position - walkPoint;
