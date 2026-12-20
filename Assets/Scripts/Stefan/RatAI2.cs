@@ -72,7 +72,7 @@ public class RatAI : MonoBehaviour
         //
 
         //Finds flares
-        Collider[] flares = Physics.OverlapSphere(transform.position, PlayerSightRange, Flare);
+        Collider[] flares = Physics.OverlapSphere(transform.position, 8f, Flare);
         if (flares.Length > 0)
         {
             //Debug.Log("Flares Detected: " + flares.Length);
