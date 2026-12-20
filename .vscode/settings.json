@@ -67,6 +67,6 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "PALISADE-2026-12-16-00-06-13.slnx",
+    "dotnet.defaultSolution": "PALISADE.slnx",
     "dotnet.enableWorkspaceBasedDevelopment": false
 }
