@@ -12,9 +12,11 @@ public class EnemyGrowl : MonoBehaviour
 
     private AudioSource source; // plays sound
     private int lastIndex = -1; // remembers what was last played and doesn't repeat it twice in a row
+    private float nextGrowlTime;
 
     private void Awake()
     {
+        Debug.Log("Script alive");
         source = GetComponent<AudioSource>();
         source.playOnAwake = false; // don't play anything on game start
         source.loop = false; // don't play on repeat
@@ -26,17 +28,27 @@ public class EnemyGrowl : MonoBehaviour
 
     private void OnEnable()
     {
-        StartCoroutine(GrowlLoop());
+        ScheduleNextGrowl();
     }
 
-    private IEnumerator GrowlLoop()
+    private void Update()
     {
-        yield return new WaitForSeconds(Random.Range(minDelay, maxDelay)); // randomise the loop of growl between min and max
-        PlayGrowl();
+        // Time.time is the number of seconds since the game started
+        if (Time.time >= nextGrowlTime)
+        {
+            PlayGrowl();
+            ScheduleNextGrowl();   // always set the next one, even if PlayGrowl fails
+        }
+    }
+
+        private void ScheduleNextGrowl()
+    {
+        nextGrowlTime = Time.time + Random.Range(minDelay, maxDelay);
     }
 
     private void PlayGrowl()
     {
+        Debug.Log("Growl!");
         if (growls == null || growls.Length == 0) return; //don't do anything if there's no audio clips attatched
 
         int i = Random.Range(0, growls.Length); //picks random clip
