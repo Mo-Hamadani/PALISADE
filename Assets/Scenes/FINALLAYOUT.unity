@@ -7800,7 +7800,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7040900743151664831, guid: c6b271846d137ba4296e93523516a58c, type: 3}
       propertyPath: lines.Array.size
-      value: 8
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 7040900743151664831, guid: c6b271846d137ba4296e93523516a58c, type: 3}
       propertyPath: lines.Array.data[0].text
@@ -7832,6 +7832,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7040900743151664831, guid: c6b271846d137ba4296e93523516a58c, type: 3}
       propertyPath: lines.Array.data[7].text
+      value: Also If you get injured somehow use a syringe. *Hold TAB and press RMB*
+      objectReference: {fileID: 0}
+    - target: {fileID: 7040900743151664831, guid: c6b271846d137ba4296e93523516a58c, type: 3}
+      propertyPath: lines.Array.data[8].text
       value: "One last thing, there will be these panels throughout the ship. Knowing your average repair crew, you might have to use a flare to clear out anything in the circuitry.\u201D *press F to open a panel*"
       objectReference: {fileID: 0}
     - target: {fileID: 7040900743151664831, guid: c6b271846d137ba4296e93523516a58c, type: 3}
@@ -7864,6 +7868,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7040900743151664831, guid: c6b271846d137ba4296e93523516a58c, type: 3}
       propertyPath: lines.Array.data[7].speaker
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7040900743151664831, guid: c6b271846d137ba4296e93523516a58c, type: 3}
+      propertyPath: lines.Array.data[8].speaker
       value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -11689,7 +11697,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c46cb173f8b37d342b57cba0864cd243, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TutorialOpen
-  timer: 90
+  timer: 130
 --- !u!1001 &262821464
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19651,7 +19659,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7040900743151664831, guid: c6b271846d137ba4296e93523516a58c, type: 3}
       propertyPath: secondsPerLine
-      value: 2
+      value: 1.8
       objectReference: {fileID: 0}
     - target: {fileID: 7040900743151664831, guid: c6b271846d137ba4296e93523516a58c, type: 3}
       propertyPath: lines.Array.size
@@ -19687,11 +19695,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7040900743151664831, guid: c6b271846d137ba4296e93523516a58c, type: 3}
       propertyPath: lines.Array.data[7].text
-      value: "It\u2019s not just feeding off of their body, it\u2019s taking their thoughts and memories."
+      value: Is it ... feeding?
       objectReference: {fileID: 0}
     - target: {fileID: 7040900743151664831, guid: c6b271846d137ba4296e93523516a58c, type: 3}
       propertyPath: lines.Array.data[8].text
-      value: "Oh God, this isn\u2019t a storage room, it\u2019s a farm. They\u2019re farming people."
+      value: "Oh God, it\u2019s a farm. They\u2019re farming people."
       objectReference: {fileID: 0}
     - target: {fileID: 7040900743151664831, guid: c6b271846d137ba4296e93523516a58c, type: 3}
       propertyPath: lines.Array.data[9].text
@@ -20322,10 +20330,10 @@ RectTransform:
   - {fileID: 679713303}
   m_Father: {fileID: 264233736}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -2, y: -169}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: -2, y: -137}
+  m_SizeDelta: {x: 0, y: 700}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &424502666
 MonoBehaviour:
@@ -44191,14 +44199,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6464506388309000428}
     m_Modifications:
-    - target: {fileID: 2370291736432020190, guid: 29fe7d0be1abf6e46a2e39b6b7235403, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 5a426391f150bc148abb700f5f1e306e, type: 2}
-    - target: {fileID: 4058551109174034327, guid: 29fe7d0be1abf6e46a2e39b6b7235403, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 5a426391f150bc148abb700f5f1e306e, type: 2}
     - target: {fileID: 5101076239172446067, guid: 29fe7d0be1abf6e46a2e39b6b7235403, type: 3}
       propertyPath: m_Name
       value: Locker (10)
@@ -50418,10 +50418,10 @@ RectTransform:
   - {fileID: 2010541210}
   m_Father: {fileID: 264233736}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -165}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: -133}
+  m_SizeDelta: {x: 0, y: 700}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &995659090
 MonoBehaviour:
@@ -60673,7 +60673,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c46cb173f8b37d342b57cba0864cd243, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TutorialOpen
-  timer: 80
+  timer: 45
 --- !u!1 &1201603120 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 2c4ec6fc53e52b3448b110c4dce351d8, type: 3}
@@ -63941,10 +63941,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 543450653059157841}
     m_Modifications:
-    - target: {fileID: 452950505741871896, guid: 77d1287a06eef1d4f9c244af23a797d7, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 5a426391f150bc148abb700f5f1e306e, type: 2}
     - target: {fileID: 3501950398981711884, guid: 77d1287a06eef1d4f9c244af23a797d7, type: 3}
       propertyPath: m_LocalScale.x
       value: 80.83951
@@ -64001,10 +63997,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Panel
       objectReference: {fileID: 0}
-    - target: {fileID: 8805548744596149709, guid: 77d1287a06eef1d4f9c244af23a797d7, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 5a426391f150bc148abb700f5f1e306e, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 8045585371033205286, guid: 77d1287a06eef1d4f9c244af23a797d7, type: 3}
@@ -115589,7 +115581,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 86909d302fb101c4d8cd94d12e9064b7, type: 2}
+  - {fileID: 2100000, guid: b08b24f8fa545d6419809a7506e8dcf9, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -120998,7 +120990,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 86909d302fb101c4d8cd94d12e9064b7, type: 2}
+  - {fileID: 2100000, guid: b08b24f8fa545d6419809a7506e8dcf9, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -122604,7 +122596,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 86909d302fb101c4d8cd94d12e9064b7, type: 2}
+  - {fileID: 2100000, guid: b08b24f8fa545d6419809a7506e8dcf9, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -124048,7 +124040,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 86909d302fb101c4d8cd94d12e9064b7, type: 2}
+  - {fileID: 2100000, guid: b08b24f8fa545d6419809a7506e8dcf9, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -124720,7 +124712,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 86909d302fb101c4d8cd94d12e9064b7, type: 2}
+  - {fileID: 2100000, guid: b08b24f8fa545d6419809a7506e8dcf9, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -126258,7 +126250,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 86909d302fb101c4d8cd94d12e9064b7, type: 2}
+  - {fileID: 2100000, guid: b08b24f8fa545d6419809a7506e8dcf9, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -127355,15 +127347,15 @@ PrefabInstance:
       objectReference: {fileID: 937358612}
     - target: {fileID: 7323850853842873473, guid: 1cea35d8e9cd1cc4095a88d67f56a235, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -19.065
+      value: -240.192
       objectReference: {fileID: 0}
     - target: {fileID: 7323850853842873473, guid: 1cea35d8e9cd1cc4095a88d67f56a235, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 19.677
+      value: 13.389
       objectReference: {fileID: 0}
     - target: {fileID: 7323850853842873473, guid: 1cea35d8e9cd1cc4095a88d67f56a235, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1.503
+      value: 16.987
       objectReference: {fileID: 0}
     - target: {fileID: 7323850853842873473, guid: 1cea35d8e9cd1cc4095a88d67f56a235, type: 3}
       propertyPath: m_LocalRotation.w
@@ -130812,7 +130804,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 86909d302fb101c4d8cd94d12e9064b7, type: 2}
+  - {fileID: 2100000, guid: b08b24f8fa545d6419809a7506e8dcf9, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -131511,7 +131503,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 86909d302fb101c4d8cd94d12e9064b7, type: 2}
+  - {fileID: 2100000, guid: b08b24f8fa545d6419809a7506e8dcf9, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -132185,7 +132177,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 86909d302fb101c4d8cd94d12e9064b7, type: 2}
+  - {fileID: 2100000, guid: b08b24f8fa545d6419809a7506e8dcf9, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -136049,7 +136041,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 86909d302fb101c4d8cd94d12e9064b7, type: 2}
+  - {fileID: 2100000, guid: b08b24f8fa545d6419809a7506e8dcf9, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
