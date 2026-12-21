@@ -2096,6 +2096,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: crate_One_for_subsatnce (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c4ec6fc53e52b3448b110c4dce351d8, type: 3}
+      propertyPath: m_Layer
+      value: 28
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5721,7 +5725,7 @@ Transform:
   m_GameObject: {fileID: 132993411}
   serializedVersion: 2
   m_LocalRotation: {x: -0.00000008585664, y: -0.6934809, z: 0.00000008267912, w: 0.7204751}
-  m_LocalPosition: {x: -2.4503236, y: 1.7250077, z: 2.6648436}
+  m_LocalPosition: {x: -2.45, y: 1.892, z: 2.665}
   m_LocalScale: {x: 0.46758014, y: 0.46758, z: 0.46758014}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -10858,7 +10862,7 @@ Transform:
   m_GameObject: {fileID: 261555644}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.50639063, z: -0, w: 0.8623042}
-  m_LocalPosition: {x: -5.67, y: -4.63, z: 37.82}
+  m_LocalPosition: {x: -5.71, y: -4.747, z: 37.82}
   m_LocalScale: {x: 0.4675821, y: 0.46758223, z: 0.5183328}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -10879,7 +10883,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshLink
   m_SerializedVersion: 1
   m_AgentTypeID: 0
-  m_StartPoint: {x: -0.03709313, y: 0.45135593, z: -1.0516555}
+  m_StartPoint: {x: -0.038883477, y: 0.6820164, z: -1.051645}
   m_EndPoint: {x: 0.00008273662, y: -0.3650341, z: 0.27632615}
   m_StartTransform: {fileID: 0}
   m_EndTransform: {fileID: 0}
@@ -11367,6 +11371,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 2c4ec6fc53e52b3448b110c4dce351d8, type: 3}
       propertyPath: m_Name
       value: crate_One_for_subsatnce
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c4ec6fc53e52b3448b110c4dce351d8, type: 3}
+      propertyPath: m_Layer
+      value: 28
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -13279,7 +13287,7 @@ MonoBehaviour:
   m_OverrideTileSize: 0
   m_TileSize: 256
   m_OverrideVoxelSize: 0
-  m_VoxelSize: 0.083333336
+  m_VoxelSize: 0.016666668
   m_MinRegionArea: 2
   m_NavMeshData: {fileID: 23800000, guid: e17d79a9dab1bdf43bfe195b0d3c3971, type: 2}
   m_BuildHeightMesh: 0
@@ -38385,7 +38393,7 @@ Transform:
   m_GameObject: {fileID: 785115469}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.996379, z: -0, w: 0.0850237}
-  m_LocalPosition: {x: -6.84, y: -4.63, z: 35.94}
+  m_LocalPosition: {x: -6.84, y: -4.585, z: 35.94}
   m_LocalScale: {x: 0.4675821, y: 0.46758223, z: 0.5183328}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -39769,9 +39777,9 @@ MonoBehaviour:
   m_OverrideTileSize: 0
   m_TileSize: 256
   m_OverrideVoxelSize: 0
-  m_VoxelSize: 0.083333336
+  m_VoxelSize: 0.016666668
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 23800000, guid: b0c7890d08fb1c14298c54202e2e5efe, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: 11dee357007f5e441bbd2a30231a48ec, type: 2}
   m_BuildHeightMesh: 0
 --- !u!65 &820844153
 BoxCollider:
@@ -39977,6 +39985,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 2c4ec6fc53e52b3448b110c4dce351d8, type: 3}
       propertyPath: m_Name
       value: crate_One_for_subsatnce (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c4ec6fc53e52b3448b110c4dce351d8, type: 3}
+      propertyPath: m_Layer
+      value: 28
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -40185,7 +40197,7 @@ GameObject:
   - component: {fileID: 833055469}
   - component: {fileID: 833055468}
   - component: {fileID: 833055467}
-  m_Layer: 28
+  m_Layer: 3
   m_Name: f (25)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48265,6 +48277,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Crate2_selection_substance (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 80719d737004f2141a80c0aa5dfed3f8, type: 3}
+      propertyPath: m_Layer
+      value: 28
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -52038,7 +52054,7 @@ Transform:
   m_GameObject: {fileID: 1061248242}
   serializedVersion: 2
   m_LocalRotation: {x: -0.000000082678795, y: 0.72047776, z: -0.00000008585697, w: 0.6934781}
-  m_LocalPosition: {x: 2.7495751, y: 1.7250077, z: 2.4623308}
+  m_LocalPosition: {x: 2.7495751, y: 1.740008, z: 2.4623308}
   m_LocalScale: {x: 0.4675801, y: 0.46758, z: 0.4675801}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -55265,7 +55281,7 @@ GameObject:
   - component: {fileID: 1126144826}
   - component: {fileID: 1126144825}
   - component: {fileID: 1126144824}
-  m_Layer: 28
+  m_Layer: 3
   m_Name: f (13)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -63737,9 +63753,21 @@ PrefabInstance:
     m_TransformParent: {fileID: 48517820}
     m_Modifications:
     - target: {fileID: 1591315019241408094, guid: 1e6baea482585e640886290fe0a00678, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1591315019241408094, guid: 1e6baea482585e640886290fe0a00678, type: 3}
+      propertyPath: m_VoxelSize
+      value: 0.083333336
+      objectReference: {fileID: 0}
+    - target: {fileID: 1591315019241408094, guid: 1e6baea482585e640886290fe0a00678, type: 3}
       propertyPath: m_NavMeshData
       value: 
       objectReference: {fileID: 23800000, guid: bb44e015ef6aa4546a51ed56367ba0ec, type: 2}
+    - target: {fileID: 1591315019241408094, guid: 1e6baea482585e640886290fe0a00678, type: 3}
+      propertyPath: m_LayerMask.m_Bits
+      value: 268435456
+      objectReference: {fileID: 0}
     - target: {fileID: 2708407167513532608, guid: 1e6baea482585e640886290fe0a00678, type: 3}
       propertyPath: m_LocalPosition.x
       value: -25.99925
@@ -63785,9 +63813,21 @@ PrefabInstance:
       value: RatNavmesh
       objectReference: {fileID: 0}
     - target: {fileID: 7143890162950354172, guid: 1e6baea482585e640886290fe0a00678, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7143890162950354172, guid: 1e6baea482585e640886290fe0a00678, type: 3}
+      propertyPath: m_VoxelSize
+      value: 0.083333336
+      objectReference: {fileID: 0}
+    - target: {fileID: 7143890162950354172, guid: 1e6baea482585e640886290fe0a00678, type: 3}
       propertyPath: m_NavMeshData
       value: 
       objectReference: {fileID: 23800000, guid: ab13f4c05a1f04248be05babfadff4d1, type: 2}
+    - target: {fileID: 7143890162950354172, guid: 1e6baea482585e640886290fe0a00678, type: 3}
+      propertyPath: m_LayerMask.m_Bits
+      value: 268435584
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -69878,7 +69918,7 @@ GameObject:
   - component: {fileID: 1387625622}
   - component: {fileID: 1387625621}
   - component: {fileID: 1387625620}
-  m_Layer: 0
+  m_Layer: 28
   m_Name: Spot Light (38)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -72532,6 +72572,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: crate_One_for_subsatnce (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c4ec6fc53e52b3448b110c4dce351d8, type: 3}
+      propertyPath: m_Layer
+      value: 28
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -73677,7 +73721,7 @@ GameObject:
   - component: {fileID: 1456563209}
   - component: {fileID: 1456563208}
   - component: {fileID: 1456563207}
-  m_Layer: 28
+  m_Layer: 7
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -75846,6 +75890,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: crate_One_for_subsatnce (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c4ec6fc53e52b3448b110c4dce351d8, type: 3}
+      propertyPath: m_Layer
+      value: 28
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -77136,7 +77184,7 @@ MonoBehaviour:
   m_OverrideTileSize: 0
   m_TileSize: 256
   m_OverrideVoxelSize: 0
-  m_VoxelSize: 0.083333336
+  m_VoxelSize: 0.016666668
   m_MinRegionArea: 2
   m_NavMeshData: {fileID: 23800000, guid: 6e783e0a50b9ce843947fbe7e98bf3cd, type: 2}
   m_BuildHeightMesh: 0
@@ -82435,7 +82483,7 @@ GameObject:
   - component: {fileID: 1602219996}
   - component: {fileID: 1602219995}
   - component: {fileID: 1602219994}
-  m_Layer: 28
+  m_Layer: 7
   m_Name: G1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -85400,7 +85448,7 @@ MonoBehaviour:
   m_OverrideTileSize: 0
   m_TileSize: 256
   m_OverrideVoxelSize: 0
-  m_VoxelSize: 0.083333336
+  m_VoxelSize: 0.016666668
   m_MinRegionArea: 2
   m_NavMeshData: {fileID: 23800000, guid: ed583812acf55214ba4bd9e80e1e9e8c, type: 2}
   m_BuildHeightMesh: 0
@@ -94552,6 +94600,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Crate2_selection_substance (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 80719d737004f2141a80c0aa5dfed3f8, type: 3}
+      propertyPath: m_Layer
+      value: 28
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -95090,7 +95142,7 @@ MonoBehaviour:
   m_OverrideTileSize: 0
   m_TileSize: 256
   m_OverrideVoxelSize: 0
-  m_VoxelSize: 0.083333336
+  m_VoxelSize: 0.016666668
   m_MinRegionArea: 2
   m_NavMeshData: {fileID: 23800000, guid: 8795feb3472082649b0d9761b217ffeb, type: 2}
   m_BuildHeightMesh: 0
@@ -95437,6 +95489,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 80719d737004f2141a80c0aa5dfed3f8, type: 3}
       propertyPath: m_Name
       value: Crate2_selection_substance (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 80719d737004f2141a80c0aa5dfed3f8, type: 3}
+      propertyPath: m_Layer
+      value: 28
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -99346,7 +99402,7 @@ Transform:
   m_GameObject: {fileID: 1938988249}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.85291374, z: -0, w: 0.52205205}
-  m_LocalPosition: {x: 2.8516371, y: -4.129999, z: 30.551718}
+  m_LocalPosition: {x: 2.73, y: -4.129999, z: 30.377}
   m_LocalScale: {x: 0.46758208, y: 0.46758223, z: 0.46758208}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -99366,8 +99422,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshLink
   m_SerializedVersion: 1
   m_AgentTypeID: 0
-  m_StartPoint: {x: 0, y: -0.15982246, z: -1.1489506}
-  m_EndPoint: {x: -0.0000010219762, y: -0.92632866, z: 0.008678272}
+  m_StartPoint: {x: -0.000002877182, y: -0.15982246, z: -1.2618611}
+  m_EndPoint: {x: -0.0000030227156, y: -1.0003138, z: 0.008688738}
   m_StartTransform: {fileID: 0}
   m_EndTransform: {fileID: 0}
   m_Activated: 1
@@ -102966,6 +103022,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: crate_One_for_subsatnce (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2c4ec6fc53e52b3448b110c4dce351d8, type: 3}
+      propertyPath: m_Layer
+      value: 28
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -105528,7 +105588,7 @@ GameObject:
   - component: {fileID: 2057543704}
   - component: {fileID: 2057543703}
   - component: {fileID: 2057543706}
-  m_Layer: 28
+  m_Layer: 3
   m_Name: second_table_asset
   m_TagString: Untagged
   m_Icon: {fileID: 0}
