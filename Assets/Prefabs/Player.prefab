@@ -74,6 +74,7 @@ MonoBehaviour:
   stamina: 0
   inventory: 0
   leftHand: {fileID: 0}
+  grabSound: {fileID: 8300000, guid: b4b1407b58c98c146929dd444cdb8db9, type: 3}
   capsule: {fileID: 0}
   cameraTransform: {fileID: 1611903980090907628}
 --- !u!136 &8654991074603513474
@@ -149,6 +150,7 @@ MonoBehaviour:
   Bullet4: {fileID: 0}
   Bullet5: {fileID: 0}
   Bullet6: {fileID: 0}
+  reload: {fileID: 8300000, guid: eed1b79d3790e274c912b332fde03952, type: 3}
   ammo: 5
 --- !u!114 &-3041052502569064285
 MonoBehaviour:
@@ -417,3 +419,10 @@ MonoBehaviour:
   bobSpeedWalk: 10
   bobSpeedRun: 20
   bobSmoothing: 10
+  footsteps:
+  - {fileID: 8300000, guid: 438345736aa7abe41a15a3b67d9a9970, type: 3}
+  - {fileID: 8300000, guid: 72f71b53c806ecd46801ee2fd5b162a2, type: 3}
+  - {fileID: 8300000, guid: db2c42072d77f5243b460b60f30a462c, type: 3}
+  - {fileID: 8300000, guid: 42a00203829dc624d8a4a53c369ae5aa, type: 3}
+  - {fileID: 8300000, guid: 10e245fb9b205574ba66e6eef60d24f1, type: 3}
+  AudioSourceFootsteps: {fileID: 2970789525549262070}

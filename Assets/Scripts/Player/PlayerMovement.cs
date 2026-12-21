@@ -20,8 +20,10 @@ public class PlayerMovement : MonoBehaviour
     public float stamina = 0f;
     public bool inventory = false;
     public GameObject leftHand;
+    public AudioClip grabSound;
 
     //components
+    AudioSource audioSource;
     Rigidbody rb;
     Camera camera;
     public CapsuleCollider capsule;
@@ -45,6 +47,7 @@ public class PlayerMovement : MonoBehaviour
 
     void Awake()
     {
+        audioSource = GetComponent<AudioSource>();
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
         rb = GetComponent<Rigidbody>();
@@ -237,7 +240,9 @@ public class PlayerMovement : MonoBehaviour
     public IEnumerator UpdateLeftHand()
     {
         leftHandAnim.SetBool("Grabbing?", true);
+        
         yield return new WaitForSeconds(.2f);
+        audioSource.PlayOneShot(grabSound);
         leftHandAnim.SetBool("Grabbing?", false);
 
     }

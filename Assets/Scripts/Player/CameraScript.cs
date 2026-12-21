@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 
 public class CameraScript : MonoBehaviour
@@ -16,6 +17,11 @@ public class CameraScript : MonoBehaviour
     private float CamHeight = 0f;
     private float CamTargetHeight = 0f;
     private float ShakeTimer;
+
+    public List<AudioClip> footsteps;
+    public AudioSource AudioSourceFootsteps;
+    private bool footstepPlayed = false;
+    private int lastFootstep = 0;
 
 
     Rigidbody playerRb;
@@ -91,6 +97,30 @@ public class CameraScript : MonoBehaviour
         }
 
         transform.localPosition = currentPos;
+
+        if (bobHeight <= -0.01f && (velocity.magnitude > 0.2f))
+        {
+            if (!footstepPlayed)
+            {
+
+                int footstep = footstep = Random.Range(0, footsteps.Count);
+            
+                while (footstep == lastFootstep)
+                    footstep = Random.Range(0, footsteps.Count);
+
+                AudioClip randomFootstep = footsteps[footstep];
+                AudioSourceFootsteps.PlayOneShot(randomFootstep,0.3f);
+                footstepPlayed = true;
+                lastFootstep = footstep;
+            }
+
+        }
+        if (bobHeight > 0f)
+        {
+            footstepPlayed = false;
+        }
+            
+        
     }
 
     public void ScreenShake()

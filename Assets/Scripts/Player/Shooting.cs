@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
@@ -17,7 +18,9 @@ public class Shooting : MonoBehaviour
     public GameObject Bullet4;
     public GameObject Bullet5;
     public GameObject Bullet6;
+    public AudioClip reload;
 
+    AudioSource audioSource;
     Animator rightHandAnim;
     Camera cam;
     bool inventoryOpen = false;
@@ -29,6 +32,7 @@ public class Shooting : MonoBehaviour
 
     void Start()
     {
+        audioSource = GetComponent<AudioSource>();
         cam = GetComponentInChildren<Camera>();
         rightHandAnim = rightHand.GetComponent<Animator>();
 
@@ -95,6 +99,7 @@ public class Shooting : MonoBehaviour
         rightHandAnim.SetBool("Reloading?", true);
         yield return new WaitForSeconds(.35f);
         ammo--;
+        audioSource.PlayOneShot(reload);
         UpdateAmmoUI();
         rightHandAnim.SetBool("Reloading?", false);
         needToReload = false;
