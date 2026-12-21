@@ -12,6 +12,7 @@ public class DeathScreenManager : MonoBehaviour
 
         Hook(root, "RespawnButton", Respawn);
         Hook(root, "QuitButton", Quit);
+        FindAnyObjectByType<Shooting>().enabled = false;
     }
 
     void Hook(VisualElement root, string buttonName, System.Action action)

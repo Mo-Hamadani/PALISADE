@@ -58,7 +58,7 @@ public class FlareProjectile : MonoBehaviour
 
                 transform.SetParent(collision.collider.transform, true);
                 Debug.Log("PANEL HIT");
-                Destroy(collision.collider.gameObject);
+                Destroy(collision.collider.gameObject,1.5f);
                 turrets = collision.collider.GetComponent <PanelLink>().turrets;
                 doors = collision.collider.GetComponent<PanelLink>().doors;
 
